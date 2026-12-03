@@ -27,15 +27,7 @@ This enables seamless access to a multimedia file collection with software and/o
 
 ## News
 
-### Windows Version
-
-A Windows version of FFmpegfs has frequently been requested; see issue [#76](https://github.com/nschlia/ffmpegfs/issues/76) for more information. In essence, this failed because Windows doesn't support FUSE. I discovered [WinFSP](https://winfsp.dev/), which offers everything necessary.
-
-To see what's been done so far, checkout the [windows](https://github.com/nschlia/ffmpegfs/tree/windows) branch.
-
----
-
-### Version 2.51 under development:
+### Version 2.51 (2026-12-03)
 
 - Added checks for FFmpeg 8.1+
 - **Bugfix:** Issue [#174](https://github.com/nschlia/ffmpegfs/issues/174): * Fixed stuttering when transcoding video at fractional frame rates such as 23.976 fps by correcting video timestamp and duration time-base conversions. 

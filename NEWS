@@ -1,6 +1,6 @@
 FFmpegfs NEWS
 
-Important changes in 2.51 (2026-XX-XX):
+Important changes in 2.51 (2026-12-03)
 
 * Added checks for FFmpeg 8.1+
 * Bugfix: Issue #174: Fixed stuttering when transcoding video at fractional

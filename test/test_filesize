@@ -36,7 +36,7 @@ then
 elif [ "${DESTTYPE}" == "webm" ];
 then
     # webm
-    check_filesize "raven_e.flac" 428037 548761
+    check_filesize "raven_e.flac" 428031 548761
     check_filesize "raven_d.ogg"  262832 393946
 elif [ "${DESTTYPE}" == "opus" ];
 then

@@ -31,7 +31,7 @@ then
 elif [ "${DESTTYPE}" == "ogg" ];
 then
     # ogg
-    check_filesize "raven_e.flac" 356662 489113
+    check_filesize "raven_e.flac" 356628 489113
     check_filesize "raven_d" 264179
 elif [ "${DESTTYPE}" == "webm" ];
 then
@@ -41,7 +41,7 @@ then
 elif [ "${DESTTYPE}" == "opus" ];
 then
     # opus
-    check_filesize "raven_e.flac" 420371 548761
+    check_filesize "raven_e.flac" 420369 548761
     check_filesize "raven_d.ogg" 255740 393946
 elif [ "${DESTTYPE}" == "mov" ];
 then

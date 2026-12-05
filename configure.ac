@@ -67,7 +67,11 @@ AS_IF([test "$ac_cv_sizeof_pthread_t" = "$ac_cv_sizeof_long"],
 AC_SYS_LARGEFILE
 
 # Define POSIX standard conformance
-AC_DEFINE([_POSIX_C_SOURCE], [200809L], [Define the POSIX version])
+AH_VERBATIM([_POSIX_C_SOURCE], [
+/* Default to POSIX.1-2008 if no feature level has been selected. */
+#ifndef _POSIX_C_SOURCE
+# define _POSIX_C_SOURCE 200809L
+#endif])
 
 # Bug#1037653: Fix build with GCC-13
 AC_DEFINE([__STDC_CONSTANT_MACROS], [], [Must be defined for build with GCC 13])

@@ -27,6 +27,18 @@ This enables seamless access to a multimedia file collection with software and/o
 
 ## News
 
+## Discontinuation of the Windows Version
+
+Support for Microsoft Windows has been discontinued.
+
+Despite considerable development effort, the Windows implementation has proven unsuitable for providing a virtual file system of the kind required by FFmpegfs. Performance was consistently disappointing, resource consumption was disproportionately high, and setting up and configuring the service was unnecessarily complicated.
+
+The resulting implementation fell well short of the standards of performance, reliability and usability that FFmpegfs is intended to provide. Continuing to maintain the Windows port would require a substantial investment of time and effort, with little prospect of achieving a genuinely satisfactory result.
+
+Rather than devoting valuable development resources to working around the limitations of the Windows platform, I have decided to concentrate exclusively on the Linux version, where FFmpegfs operates efficiently, reliably and as originally intended.
+
+Development and maintenance of the Linux version will continue unaffected. There are no plans to resume development of the Windows version.
+
 ### Version 2.51 (2026-12-03)
 
 - Added checks for FFmpeg 8.1+

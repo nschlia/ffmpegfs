@@ -1,3 +1,5 @@
+// The enabled-checker count is a status message.
+checkersReport
 // Why would I change a const member function to static when it is not to be used outside the class???
 functionStatic
 // Why on Earth should I replace a range based loop with an algorithm? What's the benefit to replace a c++17 built-in with code?

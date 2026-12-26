@@ -709,9 +709,8 @@ protected:
     void                        copy_metadata(AVDictionary **metadata_out, const AVDictionary *metadata_in, bool contentstream = true);
     /**
      * @brief Copy metadata from source to target
-     * @return On success, returns 0; on error, a negative AVERROR value.
      */
-    int                         process_metadata();
+    void                        process_metadata();
     /**
      * @brief Copy all album arts from source to target.
      * @return On success, returns 0; on error, a negative AVERROR value.

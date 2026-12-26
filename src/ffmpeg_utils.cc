@@ -87,7 +87,6 @@ extern "C" {
 }
 #endif
 
-static int is_device(__attribute__((unused)) const AVClass *avclass);
 static std::string ffmpeg_libinfo(bool lib_exists, __attribute__((unused)) unsigned int version, __attribute__((unused)) const char *cfg, int version_minor, int version_major, int version_micro, const char * libname);
 
 #ifndef AV_ERROR_MAX_STRING_SIZE
@@ -1270,19 +1269,10 @@ std::string ffmpeg_libinfo()
     return info;
 }
 
-/**
-     * @brief Check if class is a FMmpeg device
-     * @todo Currently always returns 0. Must implement real check.
-     * @param[in] avclass - Private class object
-     * @return Returns 1 if object is a device, 0 if not.
-     */
-static int is_device(__attribute__((unused)) const AVClass *avclass)
+static bool is_device(const AVClass *avclass)
 {
-    //if (avclass == nullptr)
-    //    return 0;
-
-    return 0;
-    //return AV_IS_INPUT_DEVICE(avclass->category) || AV_IS_OUTPUT_DEVICE(avclass->category);
+    return avclass != nullptr &&
+           (AV_IS_INPUT_DEVICE(avclass->category) || AV_IS_OUTPUT_DEVICE(avclass->category));
 }
 
 int show_caps(int device_only)
@@ -1290,7 +1280,6 @@ int show_caps(int device_only)
     const AVInputFormat *ifmt  = nullptr;
     const AVOutputFormat *ofmt = nullptr;
     const char *last_name;
-    int is_dev;
 
     std::printf("%s\n"
                 " D. = Demuxing supported\n"
@@ -1309,8 +1298,7 @@ int show_caps(int device_only)
         ofmt_opaque = nullptr;
         while ((ofmt = av_muxer_iterate(&ofmt_opaque)))
         {
-            is_dev = is_device(ofmt->priv_class);
-            if (!is_dev && device_only)
+            if (device_only && !is_device(ofmt->priv_class))
             {
                 continue;
             }
@@ -1328,8 +1316,7 @@ int show_caps(int device_only)
         ifmt_opaque = nullptr;
         while ((ifmt = av_demuxer_iterate(&ifmt_opaque)) != nullptr)
         {
-            is_dev = is_device(ifmt->priv_class);
-            if (!is_dev && device_only)
+            if (device_only && !is_device(ifmt->priv_class))
             {
                 continue;
             }

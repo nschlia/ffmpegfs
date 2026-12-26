@@ -653,7 +653,7 @@ static int          get_value(const std::string & arg, MATCHVEC *value);
 static int          get_value(const std::string & arg, double *value);
 
 static int          ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg, int key, struct fuse_args *outargs);
-static bool         set_defaults();
+static void         set_defaults();
 static void         build_device_type_list();
 static void         print_params();
 static void         usage();
@@ -2016,9 +2016,8 @@ static int ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg
 
 /**
  * @brief Set default values.
- * @return Returns true if options are OK, false if option combination is invalid.
  */
-static bool set_defaults()
+static void set_defaults()
 {
     if (ffmpeg_format[FORMAT::VIDEO].video_codec() == AV_CODEC_ID_PRORES)
     {
@@ -2027,8 +2026,6 @@ static bool set_defaults()
             params.m_level = PRORESLEVEL::PRORES_HQ;
         }
     }
-
-    return true;
 }
 
 /**
@@ -2522,10 +2519,7 @@ int main(int argc, char *argv[])
         }
     }
 
-    if (!set_defaults())
-    {
-        return 1;
-    }
+    set_defaults();
 
     if (!transcoder_init())
     {

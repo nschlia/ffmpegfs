@@ -1592,14 +1592,10 @@ int FFmpeg_Transcoder::process_output()
 {
     // Process metadata. The decoder will call the encoder to set appropriate
     // tag values for the output file.
-    int ret = process_metadata();
-    if (ret)
-    {
-        return ret;
-    }
+    process_metadata();
 
     // Write the header of the output file container.
-    ret = write_output_file_header();
+    int ret = write_output_file_header();
     if (ret)
     {
         return ret;
@@ -5517,7 +5513,7 @@ void FFmpeg_Transcoder::copy_metadata(AVDictionary **metadata_out, const AVDicti
     }
 }
 
-int FFmpeg_Transcoder::process_metadata()
+void FFmpeg_Transcoder::process_metadata()
 {
     Logging::trace(virtname(), "Processing metadata.");
 
@@ -5565,8 +5561,6 @@ int FFmpeg_Transcoder::process_metadata()
         dict_set_with_check(&m_out.m_format_ctx->metadata, "GENRE", m_virtualfile->m_cuesheet_track.m_genre.c_str(), 0, virtname(), true);
         dict_set_with_check(&m_out.m_format_ctx->metadata, "DATE", m_virtualfile->m_cuesheet_track.m_date.c_str(), 0, virtname(), true);
     }
-
-    return 0;
 }
 
 int FFmpeg_Transcoder::process_albumarts()

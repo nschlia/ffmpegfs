@@ -4646,7 +4646,6 @@ int FFmpeg_Transcoder::flush_frames_single(int stream_idx, bool use_flush_packet
                 flush_packet_ptr            = flush_packet;
             }
 
-            // cppcheck-suppress knownConditionTrueFalse
             for (int decoded = 1; decoded;)
             {
                 ret = (this->*decode_frame_ptr)(flush_packet_ptr, &decoded);

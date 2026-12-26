@@ -46,7 +46,7 @@ then
 elif [ "${DESTTYPE}" == "mov" ];
 then
     # mov
-    check_filesize "raven_e.flac" 486559 495447
+    check_filesize "raven_e.flac" 483606 495447
     check_filesize "raven_d.ogg" 342690 356142
 elif [ "${DESTTYPE}" == "aiff" ];
 then

@@ -12,3 +12,5 @@ missingInclude
 missingIncludeSystem
 // This is just annoying.
 unusedFunction
+// Do not report branch analysis limitations
+normalCheckLevelMaxBranches

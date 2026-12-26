@@ -2170,8 +2170,6 @@ int FFmpeg_Transcoder::configure_audio_output_stream(AVCodecID codec_id, AVCodec
 
     //av_dict_set_int(&output_stream->metadata, "DURATION", output_stream->duration, AV_DICT_IGNORE_SUFFIX);
 
-    // Save the encoder context for easier access later.
-    m_out.m_audio.set_codec_ctx(output_codec_ctx);
     // Save the stream index
     m_out.m_audio.m_stream_idx              = output_stream->index;
     // Save output audio stream for faster reference
@@ -2558,8 +2556,6 @@ int FFmpeg_Transcoder::configure_video_output_stream(AVCodecID codec_id, AVCodec
 
     //av_dict_set_int(&output_stream->metadata, "DURATION", output_stream->duration, AV_DICT_IGNORE_SUFFIX);
 
-    // Save the encoder context for easier access later.
-    m_out.m_video.set_codec_ctx(output_codec_ctx);
     // Save the stream index
     m_out.m_video.m_stream_idx              = output_stream->index;
     // Save output video stream for faster reference
@@ -2678,8 +2674,9 @@ int FFmpeg_Transcoder::add_stream(AVCodecID codec_id)
         return ret;
     }
 
-    // configure_*_output_stream() transfers the encoder context to m_out.
-    output_codec_ctx_guard.release();
+    // Only transfer ownership after the stream has been configured successfully.
+    StreamRef &out = (output_codec->type == AVMEDIA_TYPE_AUDIO) ? m_out.m_audio : m_out.m_video;
+    out.set_codec_ctx(output_codec_ctx_guard.release());
 
     set_output_format_duration_metadata();
 

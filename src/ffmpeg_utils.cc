@@ -2161,10 +2161,6 @@ int to_utf8(std::string & text, const std::string & encoding)
             return open_err;
         }
     }
-    {
-        // Error in iconv_open, errno in return code.
-        return errno;
-    }
 
     std::vector<char> src;
     std::vector<char> dst;

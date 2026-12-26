@@ -9,5 +9,6 @@ useStlAlgorithm
 readdirCalled
 // Do not complain about not found standard headers
 missingInclude
+missingIncludeSystem
 // This is just annoying.
 unusedFunction

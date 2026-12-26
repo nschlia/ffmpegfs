@@ -201,7 +201,7 @@ public:
      * Destroy FFMPEG_Transcoder object
      * Close and free all internal structures.
      */
-    virtual ~FFmpeg_Transcoder();
+    ~FFmpeg_Transcoder() override;
 
     /**
      * Check if input file is already open.
@@ -596,7 +596,7 @@ protected:
      * @param[in,out] opt Encoder option dictionary.
      * @return 0 on success, or a negative AVERROR code on failure.
      */
-    int                         open_output_encoder(AVCodecID codec_id, const AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt);
+    int                         open_output_encoder(AVCodecID codec_id, const AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt) const;
 #else // !IF_DECLARED_CONST
     /**
      * @brief Open an output encoder and copy its parameters back to the output stream.
@@ -607,7 +607,7 @@ protected:
      * @param[in,out] opt Encoder option dictionary.
      * @return 0 on success, or a negative AVERROR code on failure.
      */
-    int                         open_output_encoder(AVCodecID codec_id, AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt);
+    int                         open_output_encoder(AVCodecID codec_id, AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt) const;
 #endif // !IF_DECLARED_CONST
     /**
      * @brief Add a newly encoded audio or video stream to the output file.
@@ -761,14 +761,14 @@ protected:
      * @param[in] decoded - 1 if packet was decoded, 0 if it did not contain data.
      * @return On success, returns 0; on error, a negative AVERROR value.
      */
-    int                         decode_audio_frame(AVPacket *pkt, int *decoded);
+    int                         decode_audio_frame(const AVPacket *pkt, int *decoded);
     /**
      * @brief Decode one video frame
      * @param[in] pkt - Packet to decode.
      * @param[in] decoded - 1 if packet was decoded, 0 if it did not contain data.
      * @return On success, returns 0; on error, a negative AVERROR value.
      */
-    int                         decode_video_frame(AVPacket *pkt, int *decoded);
+    int                         decode_video_frame(const AVPacket *pkt, int *decoded);
     /**
      * @brief Decode one subtitle
      * @param[in] pkt - Packet to decode.
@@ -1158,7 +1158,7 @@ protected:
      * @param[in] hw_device_ctx - Existing hardware device context
      * @return 0 on success, a negative AVERROR code on failure.
      */
-    int                         hwframe_ctx_set(AVCodecContext *output_codec_ctx, AVCodecContext *input_codec_ctx, AVBufferRef *hw_device_ctx) const;
+    int                         hwframe_ctx_set(AVCodecContext *output_codec_ctx, const AVCodecContext *input_codec_ctx, AVBufferRef *hw_device_ctx) const;
     /**
      * Copy data hardware surface to software.
      * @param[in] output_codec_ctx - Codec context
@@ -1379,7 +1379,7 @@ protected:
      * @param[in] f - Funtion to be called for each file found
      * @return 0 on success, a negative AVERROR code on failure.
      */
-    int                         foreach_subtitle_file(const std::string& search_path, const std::regex& regex, int depth, const std::function<int (const std::string &, const std::optional<std::string> &)> & f);
+    int                         foreach_subtitle_file(const std::string& search_path, const std::regex& regex, int depth, const std::function<int (const std::string &, const std::optional<std::string> &)> & f) const;
 
     /**
      * @brief Prepare the active HLS output segment before opening the output format.
@@ -1438,7 +1438,7 @@ protected:
      * @param buffer Output cache buffer.
      * @return 0 on success, or a negative AVERROR code on failure.
      */
-    int open_regular_output_cache_file(Buffer *buffer);
+    int open_regular_output_cache_file(Buffer *buffer) const;
 
     /**
      * @brief Initialise the output audio stream start time after writing the output header.

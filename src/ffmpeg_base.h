@@ -63,7 +63,7 @@ protected:
      * @param[in] framerate - Frame rate of input stream.
      * @param[in] enc_hw_pix_fmt - Forcibly set the destination pixel format. Set it to AV_PIX_FMT_NONE for automatic selection.
      */
-    void                video_stream_setup(AVCodecContext *output_codec_ctx, AVStream* output_stream, AVCodecContext *input_codec_ctx, AVRational framerate, AVPixelFormat enc_hw_pix_fmt) const;
+    void                video_stream_setup(AVCodecContext *output_codec_ctx, AVStream* output_stream, const AVCodecContext *input_codec_ctx, AVRational framerate, AVPixelFormat enc_hw_pix_fmt) const;
     /**
      * @brief Call av_dict_set and check the result code. It displays an error message if appropriate.
      * @param[in] pm - Pointer to a pointer to a dictionary struct.

@@ -70,7 +70,7 @@ public:
     /**
      * @brief Free #DvdIO object
      */
-    virtual ~DvdIO();
+    ~DvdIO() override;
 
     /**
      * @brief Get type of the virtual file

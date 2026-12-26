@@ -153,7 +153,7 @@ void            transcoder_delete(Cache_Entry* cache_entry);
  * @param[in] cache_entry Cache entry to query.
  * @return Logical cached or predicted transcoded size in bytes. Function never fails.
  */
-size_t          transcoder_get_size(Cache_Entry* cache_entry);
+size_t          transcoder_get_size(const Cache_Entry* cache_entry);
 /**
  * @brief Return the number of bytes materialised for a cache item.
  *

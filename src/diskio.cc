@@ -52,7 +52,7 @@ VIRTUALTYPE DiskIO::type() const
 
 size_t DiskIO::bufsize() const
 {
-    return (100 /* KB */ * 1024);
+    return size_t{100} * 1024;
 }
 
 int DiskIO::openio(LPVIRTUALFILE virtualfile)

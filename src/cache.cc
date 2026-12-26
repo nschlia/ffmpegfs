@@ -769,12 +769,11 @@ bool Cache::sqlite_t::flush_index()
 {
     if (m_db_handle != nullptr)
     {
-        int ret;
-
         // Flush cache to disk
-        if (SQLITE_OK != (ret = sqlite3_db_cacheflush(m_db_handle)))
+        const int rc = sqlite3_db_cacheflush(m_db_handle);
+        if (rc != SQLITE_OK)
         {
-            Logging::error(m_filename, "SQLite3 cache flush error: (%1) %2", ret, sqlite3_errstr(ret));
+            Logging::error(m_filename, "SQLite3 cache flush error: (%1) %2", rc, sqlite3_errstr(rc));
             return false;
         }
     }

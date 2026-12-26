@@ -154,7 +154,7 @@ int BlurayIO::openio(LPVIRTUALFILE virtualfile)
     }
     else
     {
-        BLURAY_TITLE_CHAPTER *chapter = &ti->chapters[m_chapter_idx];
+        const BLURAY_TITLE_CHAPTER *chapter = &ti->chapters[m_chapter_idx];
         m_duration = static_cast<int64_t>(chapter->duration * AV_TIME_BASE / 90000);
     }
 

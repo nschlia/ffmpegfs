@@ -57,7 +57,7 @@ public:
     /**
      * @brief Free #BlurayIO object
      */
-    virtual ~BlurayIO();
+    ~BlurayIO() override;
 
     /**
      * @brief Get type of the virtual file

@@ -1400,21 +1400,21 @@ int FFmpeg_Transcoder::initialise_hls_output_segment(Buffer *buffer)
         }
     }
 
-    const uint32_t segment_count = m_virtualfile->get_segment_count();
+    const uint32_t total_segments = m_virtualfile->get_segment_count();
 
-    Logging::info(virtname(), "Starting HLS segment no. %1 of %2.", m_current_segment, segment_count);
+    Logging::info(virtname(), "Starting HLS segment no. %1 of %2.", m_current_segment, total_segments);
 
     // HLS uses one physical cache file per segment. Select the cache file
     // for the current segment before opening the output format and before
     // avformat_write_header()/process_output() can emit any data. This is
     // especially important for repair runs after a seek, where the first
     // segment written may be segment 2 or later rather than segment 1.
-    if (!segment_count || !m_current_segment || m_current_segment > segment_count)
+    if (!total_segments || !m_current_segment || m_current_segment > total_segments)
     {
         return AVERROR(EINVAL);
     }
 
-    size_t segment_buffsize = m_virtualfile->m_predicted_size / segment_count;
+    size_t segment_buffsize = m_virtualfile->m_predicted_size / total_segments;
     if (!segment_buffsize)
     {
         segment_buffsize = static_cast<size_t>(sysconf(_SC_PAGESIZE));
@@ -1498,7 +1498,7 @@ void FFmpeg_Transcoder::log_output_video_and_subtitle_info()
     }
 }
 
-int FFmpeg_Transcoder::open_regular_output_cache_file(Buffer *buffer)
+int FFmpeg_Transcoder::open_regular_output_cache_file(Buffer *buffer) const
 {
     if (is_hls())
     {
@@ -2293,13 +2293,7 @@ int FFmpeg_Transcoder::configure_video_output_stream(AVCodecID codec_id, AVCodec
             // Must be non-zero, otherwise hardware encoding my fail with:
             // "Driver does not support any RC mode compatible with selected options (supported modes: CQP)."
             output_codec_ctx->global_quality = 40;
-        }
-
-        //#define EXPERIMENTAL
 #ifdef EXPERIMENTAL
-        if (m_hwaccel_enable_enc_buffering)
-        {
-            // For hardware encoding only
 #if 0
             // From libavcodec/vaapi_encode.c:
             //
@@ -2333,7 +2327,9 @@ int FFmpeg_Transcoder::configure_video_output_stream(AVCodecID codec_id, AVCodec
                 return ret;
             }
 #endif
+#endif // EXPERIMENTAL
         }
+#ifdef EXPERIMENTAL
         else
         {
             // Software encoding
@@ -2582,9 +2578,9 @@ void FFmpeg_Transcoder::set_output_format_duration_metadata()
 }
 
 #if IF_DECLARED_CONST
-int FFmpeg_Transcoder::open_output_encoder(AVCodecID codec_id, const AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt)
+int FFmpeg_Transcoder::open_output_encoder(AVCodecID codec_id, const AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt) const
 #else // !IF_DECLARED_CONST
-int FFmpeg_Transcoder::open_output_encoder(AVCodecID codec_id, AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt)
+int FFmpeg_Transcoder::open_output_encoder(AVCodecID codec_id, AVCodec *output_codec, AVCodecContext *output_codec_ctx, AVStream *output_stream, FFmpeg_Dictionary &opt) const
 #endif // !IF_DECLARED_CONST
 {
     // Some formats want stream headers to be separate.
@@ -2756,7 +2752,7 @@ int FFmpeg_Transcoder::add_subtitle_stream(AVCodecID codec_id, StreamRef & input
         output_stream->duration             = ffmpeg_rescale_q(m_in.m_format_ctx->duration, av_get_time_base_q(), output_stream->time_base);
     }
 
-    AVCodecContext * input_codec_ctx = input_streamref.m_codec_ctx.get();
+    const AVCodecContext * input_codec_ctx = input_streamref.m_codec_ctx.get();
 
     if (input_codec_ctx != nullptr && input_codec_ctx->subtitle_header != nullptr)
     {
@@ -3117,20 +3113,20 @@ int FFmpeg_Transcoder::open_output_filestreams(Buffer *buffer)
     m_copy_video = can_copy_stream(m_in.m_video.m_stream);
 
     // Create a new format context for the output container format.
-    int ret = 0;
+    int alloc_ret = 0;
     if (m_current_format->format_name() != "m4a")
     {
-        ret = m_out.m_format_ctx.alloc_output_context(m_current_format->format_name().c_str(), nullptr);
+        alloc_ret = m_out.m_format_ctx.alloc_output_context(m_current_format->format_name().c_str(), nullptr);
     }
     else
     {
-        ret = m_out.m_format_ctx.alloc_output_context(nullptr, ".m4a");
+        alloc_ret = m_out.m_format_ctx.alloc_output_context(nullptr, ".m4a");
     }
 
-    if (ret < 0 || m_out.m_format_ctx == nullptr)
+    if (alloc_ret < 0 || m_out.m_format_ctx == nullptr)
     {
         Logging::error(virtname(), "Could not allocate an output format context.");
-        return (ret < 0) ? ret : AVERROR(ENOMEM);
+        return (alloc_ret < 0) ? alloc_ret : AVERROR(ENOMEM);
     }
 
     if (!m_is_video)
@@ -3553,7 +3549,7 @@ int FFmpeg_Transcoder::create_fake_wav_header() const
 
 int FFmpeg_Transcoder::read_aiff_chunk(Buffer *buffer, size_t *buffoffset, const char *ID, uint8_t *chunk, size_t *size) const
 {
-    AIFF_CHUNK *p = reinterpret_cast<AIFF_CHUNK*>(chunk);
+    const AIFF_CHUNK *p = reinterpret_cast<const AIFF_CHUNK*>(chunk);
     size_t buffsize = *size;
 
     for (;;)
@@ -3767,7 +3763,7 @@ int FFmpeg_Transcoder::decode(AVCodecContext *codec_ctx, AVFrame *frame, int *go
     return ret;
 }
 
-int FFmpeg_Transcoder::decode_audio_frame(AVPacket *pkt, int *decoded)
+int FFmpeg_Transcoder::decode_audio_frame(const AVPacket *pkt, int *decoded)
 {
     int data_present = 0;
     int ret = 0;
@@ -3870,7 +3866,7 @@ int FFmpeg_Transcoder::decode_audio_frame(AVPacket *pkt, int *decoded)
     return ret;
 }
 
-int FFmpeg_Transcoder::decode_video_frame(AVPacket *pkt, int *decoded)
+int FFmpeg_Transcoder::decode_video_frame(const AVPacket *pkt, int *decoded)
 {
     int data_present;
     int ret = 0;
@@ -3992,7 +3988,7 @@ int FFmpeg_Transcoder::decode_video_frame(AVPacket *pkt, int *decoded)
                         break;
                     }
 
-                    AVCodecContext *output_codec_ctx = m_out.m_video.m_codec_ctx.get();
+                    const AVCodecContext *output_codec_ctx = m_out.m_video.m_codec_ctx.get();
 
                     ret = alloc_picture(tmp_frame, m_out.m_pix_fmt, output_codec_ctx->width, output_codec_ctx->height);
                     if (ret < 0)
@@ -4625,7 +4621,7 @@ int FFmpeg_Transcoder::flush_frames_single(int stream_idx, bool use_flush_packet
 
     if (stream_exists(stream_idx))
     {
-        int (FFmpeg_Transcoder::*decode_frame_ptr)(AVPacket *pkt, int *decoded) = nullptr;
+        int (FFmpeg_Transcoder::*decode_frame_ptr)(const AVPacket *pkt, int *decoded) = nullptr;
 
         if (!m_copy_audio && is_audio_stream(stream_idx) && stream_exists(m_out.m_audio.m_stream_idx))
         {
@@ -5548,7 +5544,7 @@ int FFmpeg_Transcoder::process_metadata()
     // Also copy album art meta tags
     for (size_t n = 0; n < m_in.m_album_art.size() && n < m_out.m_album_art.size(); n++)
     {
-        AVStream *input_stream = m_in.m_album_art.at(n).m_stream;
+        const AVStream *input_stream = m_in.m_album_art.at(n).m_stream;
         AVStream *output_stream = m_out.m_album_art.at(n).m_stream;
 
         copy_metadata(&output_stream->metadata, input_stream->metadata, is_audio_stream(input_stream->index) || is_video_stream(input_stream->index));
@@ -7401,7 +7397,7 @@ bool FFmpeg_Transcoder::have_seeked() const
 
 enum AVPixelFormat FFmpeg_Transcoder::get_format_static(AVCodecContext *input_codec_ctx, const enum AVPixelFormat *pix_fmts)
 {
-    FFmpeg_Transcoder * pThis = static_cast<FFmpeg_Transcoder *>(input_codec_ctx->opaque);
+    const auto *pThis = static_cast<const FFmpeg_Transcoder *>(input_codec_ctx->opaque);
     return pThis->get_format(input_codec_ctx, pix_fmts);
 }
 
@@ -7480,7 +7476,7 @@ void FFmpeg_Transcoder::hwdevice_ctx_free(AVBufferRef **hwaccel_device_ctx)
     }
 }
 
-int FFmpeg_Transcoder::hwframe_ctx_set(AVCodecContext *output_codec_ctx, AVCodecContext *input_codec_ctx, AVBufferRef *hw_device_ctx) const
+int FFmpeg_Transcoder::hwframe_ctx_set(AVCodecContext *output_codec_ctx, const AVCodecContext *input_codec_ctx, AVBufferRef *hw_device_ctx) const
 {
     AVBufferRef *hw_new_frames_ref;
     AVHWFramesContext *frames_ctx = nullptr;
@@ -8162,7 +8158,7 @@ int FFmpeg_Transcoder::map_in_to_out_stream(int in_stream_idx) const
     return (it->second);
 }
 
-inline int FFmpeg_Transcoder::foreach_subtitle_file(const std::string& search_path, const std::regex& regex, int depth, const std::function<int (const std::string &, const std::optional<std::string> &)> &f)
+inline int FFmpeg_Transcoder::foreach_subtitle_file(const std::string& search_path, const std::regex& regex, int depth, const std::function<int (const std::string &, const std::optional<std::string> &)> &f) const
 {
     int ret = 0;
 

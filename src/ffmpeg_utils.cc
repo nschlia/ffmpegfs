@@ -1915,7 +1915,7 @@ int is_mount(const std::string & path)
         std::shared_ptr<char[]> orig_name;
         struct stat file_stat;
         struct stat parent_stat;
-        char * parent_name = nullptr;
+        const char * parent_name = nullptr;
 
         orig_name = new_strdup(path);
 
@@ -2058,7 +2058,7 @@ int nocasecompare(const std::string & lhs, const std::string &rhs)
     return (strcasecmp(lhs, rhs));
 }
 
-size_t get_disk_free(std::string & path)
+size_t get_disk_free(const std::string & path)
 {
     struct statvfs buf;
 

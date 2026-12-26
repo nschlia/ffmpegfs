@@ -79,7 +79,7 @@ static int                          selector(const struct dirent * de);
 static int                          scandir(const char *dirp, std::vector<struct dirent> * _namelist, int (*selector) (const struct dirent *), int (*cmp) (const struct dirent **, const struct dirent **));
 
 static int                          ffmpegfs_readlink(const char *path, char *buf, size_t size);
-static int                          ffmpegfs_readdir(const char *path, void *buf, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags flags);
+static int                          ffmpegfs_readdir(const char *path, void *buf, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags readdir_flags);
 static int                          ffmpegfs_getattr(const char *path, struct stat *stbuf, fuse_file_info *fi);
 //static int                          ffmpegfs_fgetattr(const char *path, struct stat * stbuf, struct fuse_file_info *fi);
 static int                          ffmpegfs_open(const char *path, struct fuse_file_info *fi);
@@ -301,14 +301,14 @@ static int ffmpegfs_readlink(const char *path, char *buf, size_t size)
  * @param[in] filler FUSE callback used to add directory entries.
  * @param[in] offset Directory offset supplied by FUSE; currently unused.
  * @param[in] fi FUSE file information; currently unused.
- * @param[in] flags FUSE readdir flags; currently unused.
+ * @param[in] readdir_flags FUSE readdir flags; currently unused.
  * @return On success, returns 0. On error, returns -errno.
  */
-static int ffmpegfs_readdir(const char *path, void *buf, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags flags)
+static int ffmpegfs_readdir(const char *path, void *buf, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info *fi, enum fuse_readdir_flags readdir_flags)
 {
     (void) offset;
     (void) fi;
-    (void) flags;
+    (void) readdir_flags;
     std::string origpath;
 
     Logging::trace(path, "readdir");
@@ -2301,7 +2301,7 @@ static int parse_file(LPVIRTUALFILE newvirtualfile)
         }
 
         // Check for an embedded cue sheet
-        AVDictionaryEntry *tag = av_dict_get(format_ctx->metadata, "CUESHEET", nullptr, AV_DICT_IGNORE_SUFFIX);
+        const AVDictionaryEntry *tag = av_dict_get(format_ctx->metadata, "CUESHEET", nullptr, AV_DICT_IGNORE_SUFFIX);
         if (tag != nullptr)
         {
             // Found cue sheet

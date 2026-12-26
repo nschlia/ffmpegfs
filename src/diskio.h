@@ -42,7 +42,7 @@ class DiskIO : public FileIO
 {
 public:
     explicit DiskIO();
-    virtual ~DiskIO();
+    ~DiskIO() override;
 
     /**
      * @brief Get type of the virtual file

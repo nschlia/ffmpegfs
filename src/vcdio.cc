@@ -61,7 +61,7 @@ VIRTUALTYPE VcdIO::type() const
 
 size_t VcdIO::bufsize() const
 {
-    return (32 * 1024);
+    return size_t{32} * 1024;
 }
 
 int VcdIO::openio(LPVIRTUALFILE virtualfile)

@@ -1145,7 +1145,7 @@ void transcoder_delete(Cache_Entry* cache_entry)
     cache->closeio(&cache_entry);
 }
 
-size_t transcoder_get_size(Cache_Entry* cache_entry)
+size_t transcoder_get_size(const Cache_Entry* cache_entry)
 {
     return cache_entry->size();
 }

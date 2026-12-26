@@ -130,7 +130,7 @@ public:
      *
      * Release memory and close files
      */
-    virtual ~Buffer();
+    ~Buffer() override;
     /**
      * @brief Get type of this virtual file.
      * @return Returns VIRTUALTYPE::BUFFER.

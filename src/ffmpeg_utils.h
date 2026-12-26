@@ -937,7 +937,7 @@ struct comp
  * @param[in] path - Path or file on disk.
  * @return Returns the free disk space.
  */
-size_t              get_disk_free(std::string & path);
+size_t              get_disk_free(const std::string & path);
 
 /**
  * @brief For use with win_smb_fix=1: Check if this an illegal access offset by Windows

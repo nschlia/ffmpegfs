@@ -432,7 +432,7 @@ static int parse_find_best_video_stream()
 static bool create_bluray_virtualfile(BLURAY *bd, const BLURAY_TITLE_INFO* ti, const std::string & path, const struct stat * statbuf, void * buf, fuse_fill_dir_t filler, bool is_main_title, bool full_title, uint32_t title_idx, uint32_t chapter_idx)
 {
     BLURAY_CLIP_INFO     *clip = &ti->clips[0];
-    BLURAY_TITLE_CHAPTER *chapter = &ti->chapters[chapter_idx];
+    const BLURAY_TITLE_CHAPTER *chapter = &ti->chapters[chapter_idx];
     std::string title_buf;
     int64_t duration;
 

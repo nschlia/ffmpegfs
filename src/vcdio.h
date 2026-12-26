@@ -54,7 +54,7 @@ public:
      *
      * Close file pointers
      */
-    virtual ~VcdIO();
+    ~VcdIO() override;
 
     /**
      * @brief Get type of the virtual file

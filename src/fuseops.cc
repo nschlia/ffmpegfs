@@ -1401,7 +1401,10 @@ static void ffmpegfs_destroy(void * /*p*/)
     Logging::info(nullptr, "%1 V%2 terminating.", PACKAGE_NAME, FFMPEFS_VERSION);
     std::printf("%s V%s terminating\n", PACKAGE_NAME, FFMPEFS_VERSION);
 
-    stop_cache_maintenance();
+    if (params.m_cache_maintenance)
+    {
+        stop_cache_maintenance();
+    }
 
     transcoder_exit();
     transcoder_free();

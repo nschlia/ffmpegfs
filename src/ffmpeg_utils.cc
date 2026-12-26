@@ -2111,16 +2111,18 @@ bool file_exists(const std::string & filename)
 
 void make_upper(std::string * input)
 {
-    std::for_each(std::begin(*input), std::end(*input), [](char& c) {
+    for (char &c : *input)
+    {
         c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
-    });
+    }
 }
 
 void make_lower(std::string * input)
 {
-    std::for_each(std::begin(*input), std::end(*input), [](char& c) {
+    for (char &c : *input)
+    {
         c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    });
+    }
 }
 
 const char * hwdevice_get_type_name(AVHWDeviceType dev_type)

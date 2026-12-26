@@ -51,7 +51,7 @@ static int      shmid;          /**< @brief Shared memory segment ID */
 static pid_t *  pid_master;     /**< @brief PID of master process */
 static bool     master;         /**< @brief If true, we are master */
 
-static void maintenance_handler(int sig, __attribute__((unused)) siginfo_t *si, __attribute__((unused)) void *uc);
+static void maintenance_handler(int sig, siginfo_t *si, void *uc);
 static bool start_timer(time_t interval);
 static bool stop_timer();
 static bool link_up();
@@ -64,7 +64,7 @@ static bool link_down();
   * @param[in] si
   * @param[in] uc
   */
-static void maintenance_handler(int sig, __attribute__((unused)) siginfo_t *si, __attribute__((unused)) void *uc)
+static void maintenance_handler(int sig, siginfo_t * /*si*/, void * /*uc*/)
 {
     if (sig != SIGMAINT)
     {

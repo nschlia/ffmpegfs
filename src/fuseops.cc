@@ -87,7 +87,7 @@ static int                          ffmpegfs_read(const char *path, char *buf, s
 static int                          ffmpegfs_statfs(const char *path, struct statvfs *stbuf);
 static int                          ffmpegfs_release(const char *path, struct fuse_file_info *fi);
 static void *                       ffmpegfs_init(struct fuse_conn_info *conn, fuse_config *cfg);
-static void                         ffmpegfs_destroy(__attribute__((unused)) void * p);
+static void                         ffmpegfs_destroy(void *p);
 
 static FILENAME_MAP             filenames;          /**< @brief Map files to virtual files */
 static RFILENAME_MAP            rfilenames;         /**< @brief Reverse map virtual files to real files */
@@ -1396,7 +1396,7 @@ static void *ffmpegfs_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
  * @brief Clean up filesystem
  * @param[in] p - unused
  */
-static void ffmpegfs_destroy(__attribute__((unused)) void * p)
+static void ffmpegfs_destroy(void * /*p*/)
 {
     Logging::info(nullptr, "%1 V%2 terminating.", PACKAGE_NAME, FFMPEFS_VERSION);
     std::printf("%s V%s terminating\n", PACKAGE_NAME, FFMPEFS_VERSION);

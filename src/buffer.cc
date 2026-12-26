@@ -542,6 +542,8 @@ bool Buffer::unmap_file(const std::string &filename, volatile int *fd, uint8_t *
 
     Logging::trace(filename, "Unmapping cache file.");
 
+    // munmap() requires a void *, even though it only needs the address.
+    // cppcheck-suppress constVariablePointer
     void *  _p         = *p;
     size_t  _filesize  = *filesize;
     int     _fd        = *fd;

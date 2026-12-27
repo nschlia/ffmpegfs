@@ -59,12 +59,12 @@ static void master_check();
 static bool link_down();
 
 /**
-  * @brief Run maintenance handler
-  * @param[in] sig - Signal, must be SIGMAINT.
-  * @param[in] si
-  * @param[in] uc
-  */
-static void maintenance_handler(int sig, siginfo_t * /*si*/, void * /*uc*/)
+ * @brief Handle the periodic cache maintenance signal.
+ * @param[in] sig Signal number. Only SIGMAINT triggers maintenance.
+ * @param[in] si Signal information supplied by the kernel (unused).
+ * @param[in] uc Saved execution context of the interrupted thread (unused).
+ */
+static void maintenance_handler(int sig, [[maybe_unused]] siginfo_t *si, [[maybe_unused]] void *uc)
 {
     if (sig != SIGMAINT)
     {

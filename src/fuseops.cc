@@ -1393,10 +1393,10 @@ static void *ffmpegfs_init(struct fuse_conn_info *conn, struct fuse_config *cfg)
 }
 
 /**
- * @brief Clean up filesystem
- * @param[in] p - unused
+ * @brief Clean up the filesystem.
+ * @param[in] p Private filesystem data supplied by FUSE (unused).
  */
-static void ffmpegfs_destroy(void * /*p*/)
+static void ffmpegfs_destroy([[maybe_unused]] void *p)
 {
     Logging::info(nullptr, "%1 V%2 terminating.", PACKAGE_NAME, FFMPEFS_VERSION);
     std::printf("%s V%s terminating\n", PACKAGE_NAME, FFMPEFS_VERSION);

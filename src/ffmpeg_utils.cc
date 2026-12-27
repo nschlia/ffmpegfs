@@ -1268,6 +1268,11 @@ std::string ffmpeg_libinfo()
     return info;
 }
 
+/**
+ * @brief Check whether an FFmpeg class represents an input or output device.
+ * @param[in] avclass Private class of the format, or nullptr.
+ * @return true for an input or output device, false otherwise.
+ */
 static bool is_device(const AVClass *avclass)
 {
     return avclass != nullptr &&

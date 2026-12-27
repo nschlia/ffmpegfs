@@ -48,6 +48,45 @@ jobs:
       run: make check
     - name: make cppcheck
       run: make cppcheck
+    # The GCC workflow runs the same check. Report findings only once.
+    - name: Summarise Cppcheck findings
+      shell: python
+      run: |
+        import html
+        import os
+        import re
+        from pathlib import Path
+
+        # Count diagnostic headers, not source excerpts, carets or follow-up notes.
+        header = re.compile(r'^(?:.*?:\d+(?::\d+)?: )?'
+                            r'(error|warning|style|performance|portability|information|debug)'
+                            r'(?:, inconclusive)?: ')
+        log = Path('cppcheck.log').read_text(encoding='utf-8', errors='replace')
+        findings = []
+        info = 0
+        for line in log.splitlines():
+            match = header.match(line)
+            if not match:
+                continue
+            if match[1] in ('information', 'debug'):
+                info += 1
+            else:
+                findings.append(line)
+
+        count = len(findings)
+        details = 'See cppcheck.log in the "Archive build logs" artifact.'
+        status = f'Findings: {count}. Informational messages: {info}.'
+        unknown = bool(log.strip()) and not (count or info)
+        if unknown:
+            status = 'Unrecognised Cppcheck output.'
+        if count or unknown:
+            print(f'::warning title=Cppcheck::{status} {details}')
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+            print(f'## Cppcheck\n\n{status} {details}', file=summary)
+            if findings:
+                preview = '\n'.join(line[:500] for line in findings[:20])
+                print(f'\nShowing {min(count, 20)} of {count} findings.\n', file=summary)
+                print(f'<pre>{html.escape(preview)}</pre>', file=summary)
     - name: Archive Build Logs
       if: always()
       uses: actions/upload-artifact@v6

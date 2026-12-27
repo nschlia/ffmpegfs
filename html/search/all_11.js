@@ -61,7 +61,7 @@ var searchData=
   ['ffmpegfs_2ecc_58',['ffmpegfs.cc',['../ffmpegfs_8cc.html',1,'']]],
   ['ffmpegfs_2eh_59',['ffmpegfs.h',['../ffmpegfs_8h.html',1,'']]],
   ['ffmpegfs_5faudio_60',['FFMPEGFS_AUDIO',['../ffmpeg__transcoder_8h.html#a918b537a5238180e8dda4926de1d4480',1,'ffmpeg_transcoder.h']]],
-  ['ffmpegfs_5fdestroy_61',['ffmpegfs_destroy',['../fuseops_8cc.html#a10855043537aef8eb045dac1a0d3cf00',1,'fuseops.cc']]],
+  ['ffmpegfs_5fdestroy_61',['ffmpegfs_destroy',['../fuseops_8cc.html#a27364d512be00a2bee1aed4a5ece039d',1,'fuseops.cc']]],
   ['ffmpegfs_5fformat_62',['ffmpegfs_format',['../classFFmpegfs__Format.html',1,'FFmpegfs_Format'],['../classFFmpegfs__Format.html#a3a5f83c839c22058bd9255d1bec5fff5',1,'FFmpegfs_Format::FFmpegfs_Format()']]],
   ['ffmpegfs_5fformat_5farr_63',['FFMPEGFS_FORMAT_ARR',['../ffmpeg__utils_8h.html#a0d4c5f9cf9ec19b14c3884bacf495bca',1,'ffmpeg_utils.h']]],
   ['ffmpegfs_5fgetattr_64',['ffmpegfs_getattr',['../fuseops_8cc.html#ab4cd22bde36aa3a90c93b0b3682d49f7',1,'fuseops.cc']]],

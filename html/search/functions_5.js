@@ -16,7 +16,7 @@ var searchData=
   ['ffmpeg_5fswrcontext_13',['ffmpeg_swrcontext',['../classFFmpeg__SwrContext.html#aebee5fc881872c94f24b177485348ee2',1,'FFmpeg_SwrContext::FFmpeg_SwrContext(FFmpeg_SwrContext &amp;&amp;ctx) noexcept'],['../classFFmpeg__SwrContext.html#a3f84571f49eaa6842cb6f8b9149bba4c',1,'FFmpeg_SwrContext::FFmpeg_SwrContext(SwrContext *ctx)'],['../classFFmpeg__SwrContext.html#a3f118b8643be7d8263b1d02a096db387',1,'FFmpeg_SwrContext::FFmpeg_SwrContext()']]],
   ['ffmpeg_5fswscontext_14',['ffmpeg_swscontext',['../classFFmpeg__SwsContext.html#a9838338babc24df42e7de5e4906b9c3f',1,'FFmpeg_SwsContext::FFmpeg_SwsContext(FFmpeg_SwsContext &amp;&amp;ctx) noexcept'],['../classFFmpeg__SwsContext.html#a049d24e988bf3255fb5995f54d8e3113',1,'FFmpeg_SwsContext::FFmpeg_SwsContext(SwsContext *ctx)'],['../classFFmpeg__SwsContext.html#a1f04f4f7ba133514bd9dd9d971894708',1,'FFmpeg_SwsContext::FFmpeg_SwsContext()']]],
   ['ffmpeg_5ftranscoder_15',['FFmpeg_Transcoder',['../classFFmpeg__Transcoder.html#a65d1570366ac1d759e197a754840ae27',1,'FFmpeg_Transcoder']]],
-  ['ffmpegfs_5fdestroy_16',['ffmpegfs_destroy',['../fuseops_8cc.html#a10855043537aef8eb045dac1a0d3cf00',1,'fuseops.cc']]],
+  ['ffmpegfs_5fdestroy_16',['ffmpegfs_destroy',['../fuseops_8cc.html#a27364d512be00a2bee1aed4a5ece039d',1,'fuseops.cc']]],
   ['ffmpegfs_5fformat_17',['FFmpegfs_Format',['../classFFmpegfs__Format.html#a3a5f83c839c22058bd9255d1bec5fff5',1,'FFmpegfs_Format']]],
   ['ffmpegfs_5fgetattr_18',['ffmpegfs_getattr',['../fuseops_8cc.html#ab4cd22bde36aa3a90c93b0b3682d49f7',1,'fuseops.cc']]],
   ['ffmpegfs_5finit_19',['ffmpegfs_init',['../fuseops_8cc.html#a4cda14b66b8b3c5a802ac0c4481cbcde',1,'fuseops.cc']]],

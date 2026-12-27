@@ -332,7 +332,7 @@ var searchData=
   ['macro_329',['autogen.sh displays &quot;possibly undefined macro&quot;',['../md_INSTALL.html#autotoc_md55',1,'']]],
   ['main_330',['main',['../ffmpegfs_8cc.html#a0ddf1224851353fc92bfbff6f499fa97',1,'ffmpegfs.cc']]],
   ['maintenance_331',['maintenance',['../classCache.html#a4485e186305c0d1057b3f5a0351361b1',1,'Cache']]],
-  ['maintenance_5fhandler_332',['maintenance_handler',['../cache__maintenance_8cc.html#a247eff6b31bc95f87c95eb2f6ee70ef0',1,'cache_maintenance.cc']]],
+  ['maintenance_5fhandler_332',['maintenance_handler',['../cache__maintenance_8cc.html#a5ccba870f9a1d8ee3738d65553cf1e62',1,'cache_maintenance.cc']]],
   ['make_20check_20_3a_20all_20audio_20checks_20fail_333',['&quot;make check&quot;: all audio checks fail',['../md_INSTALL.html#autotoc_md57',1,'']]],
   ['make_20help_20pdf_20reports_20non_20zero_20exit_20status_20127_334',['&quot;make help-pdf&quot; reports &quot;non-zero exit status 127&quot;',['../md_INSTALL.html#autotoc_md59',1,'']]],
   ['make_20reports_20bin_20sh_3a_20a2x_3a_20command_20not_20found_335',['Make reports &quot;/bin/sh: a2x: command not found&quot;',['../md_INSTALL.html#autotoc_md58',1,'']]],

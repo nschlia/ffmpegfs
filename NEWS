@@ -1,5 +1,48 @@
 FFmpegfs NEWS
 
+Important changes in 2.52 (2027-XX-XX)
+
+* Platform support: Discontinued support for Microsoft Windows
+  due to poor performance, high resource usage and a complicated
+  setup process. Development and maintenance of the
+  Linux version will continue as before.
+* Bugfix: Fixed UTF-8 conversion when reading external cue sheets.
+  to_utf8() previously returned as soon as iconv_open() succeeded,
+  skipping the conversion and leaking the iconv descriptor.
+* Bugfix: When periodic cache maintenance is disabled
+  (--cache_maintenance=0), FFmpegfs no longer tries to stop
+  an inactive maintenance timer during shutdown.
+* Bugfix: Audio and video output streams now take ownership of their
+  encoder context (AVCodecContext) only after successful
+  configuration. If configuration fails, FFmpegfs automatically
+  frees the context.
+* Bugfix: Fixed the device filter in show_caps(), which previously
+  rejected every entry. It now recognises FFmpeg input and output
+  devices by their AVClass category.
+* Build: Fixed repeated compiler warnings about the redefinition
+  of _POSIX_C_SOURCE. The generated config.h now preserves
+  the value selected by the system and defaults to 200809L
+  (POSIX.1-2008) only if the macro is undefined.
+* Tests: Lowered the minimum file size accepted by the
+  raven_e.flac.mov test from 486,559 to 483,606 bytes to accommodate
+  the smaller MOV files produced on Debian testing.
+* Code cleanup: Added missing const qualifiers, marked
+  destructors in derived classes with override and gave
+  several variables more descriptive names.
+* Code cleanup: Removed redundant error checks from
+  metadata processing and default option handling. Both
+  process_metadata() and set_defaults() always reported success
+  and now return void.
+* Cppcheck: Resolved false positives about const qualifiers and
+  removed obsolete inline suppressions from the transcoder and
+  FFmpeg utility code.
+* Cppcheck: Updated make cppcheck to include libavutil/ffversion.h
+  so Cppcheck can expand FFMPEG_VERSION. Suppressed warnings
+  about missing system headers.
+* Cppcheck: Suppressed informational messages about the number
+  of enabled checks and the maximum number of branches Cppcheck
+  can analyse at the normal check level.
+
 Important changes in 2.51 (2026-12-03)
 
 * Added checks for FFmpeg 8.1+

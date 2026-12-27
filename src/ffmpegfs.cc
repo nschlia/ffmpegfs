@@ -59,7 +59,7 @@ extern "C" {
 #include <sqlite3.h>
 #include <unistd.h>
 #include <fnmatch.h>
-#include <cstdlib>
+#include <charconv>
 #include <cstring>
 #include <iostream>
 
@@ -1768,7 +1768,7 @@ static int get_value(const std::string & arg, double *value)
 }
 
 /**
- * @brief Parse a decimal option using the previous FUSE %u conversion rules.
+ * @brief Parse a non-negative decimal option without exceeding the destination type.
  * @tparam T - Integer type of the destination field.
  * @param[in] arg - Complete option in name=value form.
  * @param[out] value - Destination field, changed only on success.
@@ -1777,21 +1777,21 @@ static int get_value(const std::string & arg, double *value)
 template <typename T>
 static int get_uint_option(const char *arg, T *value)
 {
-    const char *separator = std::strchr(arg, '=');
-    if (separator != nullptr)
+    const char *number = std::strchr(arg, '=');
+    if (number != nullptr && number[1] >= '0' && number[1] <= '9')
     {
-        const char *number = separator + 1;
-        char *end = nullptr;
-        const unsigned long parsed = std::strtoul(number, &end, 10);
-        if (end != number)
+        ++number;
+        const char *end = number + std::strlen(number);
+        T parsed{};
+        const auto result = std::from_chars(number, end, parsed);
+        if (result.ec == std::errc{} && result.ptr == end)
         {
-            // Like %u, accept a numeric prefix and convert it to unsigned int first.
-            *value = static_cast<T>(static_cast<unsigned int>(parsed));
+            *value = parsed;
             return 0;
         }
     }
 
-    std::fprintf(stderr, "INVALID PARAMETER (%s): Expected an integer\n", arg);
+    std::fprintf(stderr, "INVALID PARAMETER (%s): Expected a non-negative integer\n", arg);
     return -1;
 }
 

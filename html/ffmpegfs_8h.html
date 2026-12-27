@@ -226,7 +226,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:aeede6d4a0bd3dc4fdcb158b6d9c09d43"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise FUSE operation structure.  <br /></td></tr>
 <tr class="separator:aeede6d4a0bd3dc4fdcb158b6d9c09d43"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3cd7e2e6abc840f21c8957f2f24425b3" id="r_a3cd7e2e6abc840f21c8957f2f24425b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ffmpegfs_8h.html#a3cd7e2e6abc840f21c8957f2f24425b3">transcoder_cache_path</a> (std::string *path)</td></tr>
-<tr class="memdesc:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get transcoder cache path.  <br /></td></tr>
+<tr class="memdesc:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the base directory used for the transcoder cache.  <br /></td></tr>
 <tr class="separator:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab94b13295817a6faab86611c4ed5afc1" id="r_ab94b13295817a6faab86611c4ed5afc1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ffmpegfs_8h.html#ab94b13295817a6faab86611c4ed5afc1">transcoder_init</a> ()</td></tr>
 <tr class="memdesc:ab94b13295817a6faab86611c4ed5afc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise transcoder, create cache.  <br /></td></tr>
@@ -455,9 +455,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns 1 if the buffer is full, zero otherwise. If buf or filler is nullptr, returns zero. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l02431">2431</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l02434">2434</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l02420">add_fuse_entry()</a>, and <a class="el" href="fuseops_8cc_source.html#l01448">init_stat()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l02423">add_fuse_entry()</a>, and <a class="el" href="fuseops_8cc_source.html#l01451">init_stat()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00623">check_bluray()</a>, <a class="el" href="dvdparser_8cc_source.html#l00550">check_dvd()</a>, <a class="el" href="vcdparser_8cc_source.html#l00159">check_vcd()</a>, and <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>.</p>
 
@@ -520,9 +520,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>1 if buffer is full, zero otherwise or if buf or filler is nullptr. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l02420">2420</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l02423">2423</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l02431">add_dotdot()</a>, <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l01773">load_path()</a>, and <a class="el" href="fuseops_8cc_source.html#l01486">make_file()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l02434">add_dotdot()</a>, <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l01776">load_path()</a>, and <a class="el" href="fuseops_8cc_source.html#l01489">make_file()</a>.</p>
 
 </div>
 </div>
@@ -595,9 +595,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns true if path was found; false if not. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01766">1766</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01769">1769</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, and <a class="el" href="fuseops_8cc_source.html#l01628">find_prefix()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, and <a class="el" href="fuseops_8cc_source.html#l01631">find_prefix()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00623">check_bluray()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00368">check_cuesheet()</a>, <a class="el" href="dvdparser_8cc_source.html#l00550">check_dvd()</a>, and <a class="el" href="vcdparser_8cc_source.html#l00159">check_vcd()</a>.</p>
 
@@ -628,11 +628,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If found, returns <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object, if not found returns nullptr. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01748">1748</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01751">1751</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01994">sanitise_filepath()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01980">sanitise_filepath()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cuesheetparser_8cc_source.html#l00368">check_cuesheet()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06504">FFmpeg_Transcoder::encode_finish()</a>, and <a class="el" href="fuseops_8cc_source.html#l01914">find_original()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cuesheetparser_8cc_source.html#l00368">check_cuesheet()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06779">FFmpeg_Transcoder::encode_finish()</a>, and <a class="el" href="fuseops_8cc_source.html#l01917">find_original()</a>.</p>
 
 </div>
 </div>
@@ -661,11 +661,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If found, returns <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object, if not found returns nullptr. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01757">1757</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01760">1760</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00093">rfilenames</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01994">sanitise_filepath()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00093">rfilenames</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01980">sanitise_filepath()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cuesheetparser_8cc_source.html#l00368">check_cuesheet()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, and <a class="el" href="fuseops_8cc_source.html#l02379">get_format()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cuesheetparser_8cc_source.html#l00368">check_cuesheet()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, and <a class="el" href="fuseops_8cc_source.html#l02382">get_format()</a>.</p>
 
 </div>
 </div>
@@ -694,11 +694,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns contstant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01908">1908</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01911">1911</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01908">find_original()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01911">find_original()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>, <a class="el" href="fuseops_8cc_source.html#l01101">ffmpegfs_read()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l00269">ffmpegfs_readlink()</a>, <a class="el" href="fuseops_8cc_source.html#l01277">ffmpegfs_statfs()</a>, <a class="el" href="fuseops_8cc_source.html#l01908">find_original()</a>, and <a class="el" href="fuseops_8cc_source.html#l01996">find_parent()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>, <a class="el" href="fuseops_8cc_source.html#l01101">ffmpegfs_read()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l00269">ffmpegfs_readlink()</a>, <a class="el" href="fuseops_8cc_source.html#l01277">ffmpegfs_statfs()</a>, <a class="el" href="fuseops_8cc_source.html#l01911">find_original()</a>, and <a class="el" href="fuseops_8cc_source.html#l01999">find_parent()</a>.</p>
 
 </div>
 </div>
@@ -726,11 +726,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns contstant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
-<p>&lt;* </p><dl class="todo"><dt><b><a class="el" href="todo.html#_todo000024">Todo:</a></b></dt><dd>This probably won't work, need to redo "Fallback to old method" </dd></dl>
+<p>&lt;* </p><dl class="todo"><dt><b><a class="el" href="todo.html#_todo000023">Todo:</a></b></dt><dd>This probably won't work, need to redo "Fallback to old method" </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01914">1914</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01917">1917</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00992">append_filename()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a290d4b81f4e2b47d86fd1b0170e9aab7">DISK</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00080">ffmpeg_format</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01057">find_ext()</a>, <a class="el" href="fuseops_8cc_source.html#l01748">find_file()</a>, <a class="el" href="fuseops_8cc_source.html#l01652">insert_file()</a>, <a class="el" href="fileio_8h_source.html#l00152">VIRTUALFILE::m_origfile</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01042">remove_ext()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01011">remove_filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01027">remove_path()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01994">sanitise_filepath()</a>, <a class="el" href="fuseops_8cc_source.html#l01888">scandir()</a>, <a class="el" href="fuseops_8cc_source.html#l01864">selector()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00237">FFMPEGFS_PARAMS::smart_transcode()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01868">strcasecmp()</a>, and <a class="el" href="fileio_8h_source.html#l00112">VIRTUALFLAG_PASSTHROUGH</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00991">append_filename()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a290d4b81f4e2b47d86fd1b0170e9aab7">DISK</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00080">ffmpeg_format</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01056">find_ext()</a>, <a class="el" href="fuseops_8cc_source.html#l01751">find_file()</a>, <a class="el" href="fuseops_8cc_source.html#l01655">insert_file()</a>, <a class="el" href="fileio_8h_source.html#l00152">VIRTUALFILE::m_origfile</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01041">remove_ext()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01010">remove_filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01026">remove_path()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01980">sanitise_filepath()</a>, <a class="el" href="fuseops_8cc_source.html#l01891">scandir()</a>, <a class="el" href="fuseops_8cc_source.html#l01867">selector()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00237">FFMPEGFS_PARAMS::smart_transcode()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01854">strcasecmp()</a>, and <a class="el" href="fileio_8h_source.html#l00112">VIRTUALFLAG_PASSTHROUGH</a>.</p>
 
 </div>
 </div>
@@ -759,9 +759,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns contstant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01996">1996</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01999">1999</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01908">find_original()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01011">remove_filename()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01001">remove_sep()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01911">find_original()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01010">remove_filename()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01000">remove_sep()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, and <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>.</p>
 
@@ -796,7 +796,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00461">audiocodec_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__utils_8cc_source.html#l00229">Format_Options::audio_codec_list()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__utils_8cc_source.html#l00228">Format_Options::audio_codec_list()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -829,7 +829,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00493">autocopy_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>.</p>
 
 </div>
 </div>
@@ -862,7 +862,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00556">hwaccel_map</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00955">FFmpeg_Transcoder::open_decoder()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02181">FFmpeg_Transcoder::configure_video_output_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00955">FFmpeg_Transcoder::open_decoder()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>.</p>
 
 </div>
 </div>
@@ -895,7 +895,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00529">prores_level_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>.</p>
 
 </div>
 </div>
@@ -928,7 +928,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00505">profile_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>.</p>
 
 </div>
 </div>
@@ -961,7 +961,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00541">recode_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>.</p>
 
 </div>
 </div>
@@ -988,7 +988,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00619">sample_fmt_map</a>, and <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l00266">Format_Options::sample_fmt_list()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l00265">Format_Options::sample_fmt_list()</a>.</p>
 
 </div>
 </div>
@@ -1021,7 +1021,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="ffmpeg__utils_8h_source.html#l01038">search_by_value()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00478">videocodec_map</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l00176">Format_Options::video_codec_list()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l00175">Format_Options::video_codec_list()</a>.</p>
 
 </div>
 </div>
@@ -1046,7 +1046,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01399">ffmpegfs_destroy()</a>, <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l01348">ffmpegfs_init()</a>, <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>, <a class="el" href="fuseops_8cc_source.html#l00100">ffmpegfs_ops</a>, <a class="el" href="fuseops_8cc_source.html#l01101">ffmpegfs_read()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l00269">ffmpegfs_readlink()</a>, <a class="el" href="fuseops_8cc_source.html#l01313">ffmpegfs_release()</a>, and <a class="el" href="fuseops_8cc_source.html#l01277">ffmpegfs_statfs()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1100,9 +1100,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns constant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01731">1731</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01734">1734</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00982">append_sep()</a>, <a class="el" href="fuseops_8cc_source.html#l01717">flags_to_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l01652">insert_file()</a>, and <a class="el" href="fuseops_8cc_source.html#l01693">stat_to_dir()</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00981">append_sep()</a>, <a class="el" href="fuseops_8cc_source.html#l01720">flags_to_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l01655">insert_file()</a>, and <a class="el" href="fuseops_8cc_source.html#l01696">stat_to_dir()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, and <a class="el" href="cuesheetparser_8cc_source.html#l00271">parse_cuesheet()</a>.</p>
 
@@ -1165,9 +1165,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns constant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01657">1657</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01660">1660</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, <a class="el" href="fuseops_8cc_source.html#l02245">guess_format_idx()</a>, <a class="el" href="fuseops_8cc_source.html#l01646">insert()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00192">FFMPEGFS_PARAMS::m_basepath</a>, <a class="el" href="fileio_8h_source.html#l00150">VIRTUALFILE::m_destfile</a>, <a class="el" href="fileio_8h_source.html#l00147">VIRTUALFILE::m_flags</a>, <a class="el" href="fileio_8h_source.html#l00149">VIRTUALFILE::m_format_idx</a>, <a class="el" href="ffmpegfs_8h_source.html#l00193">FFMPEGFS_PARAMS::m_mountpath</a>, <a class="el" href="fileio_8h_source.html#l00152">VIRTUALFILE::m_origfile</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="fileio_8h_source.html#l00146">VIRTUALFILE::m_type</a>, <a class="el" href="fileio_8h_source.html#l00151">VIRTUALFILE::m_virtfile</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01852">replace_start()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01994">sanitise_filepath()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, <a class="el" href="fuseops_8cc_source.html#l02248">guess_format_idx()</a>, <a class="el" href="fuseops_8cc_source.html#l01649">insert()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00192">FFMPEGFS_PARAMS::m_basepath</a>, <a class="el" href="fileio_8h_source.html#l00150">VIRTUALFILE::m_destfile</a>, <a class="el" href="fileio_8h_source.html#l00147">VIRTUALFILE::m_flags</a>, <a class="el" href="fileio_8h_source.html#l00149">VIRTUALFILE::m_format_idx</a>, <a class="el" href="ffmpegfs_8h_source.html#l00193">FFMPEGFS_PARAMS::m_mountpath</a>, <a class="el" href="fileio_8h_source.html#l00152">VIRTUALFILE::m_origfile</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="fileio_8h_source.html#l00146">VIRTUALFILE::m_type</a>, <a class="el" href="fileio_8h_source.html#l00151">VIRTUALFILE::m_virtfile</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01838">replace_start()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l01980">sanitise_filepath()</a>.</p>
 
 </div>
 </div>
@@ -1224,11 +1224,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns constant pointer to <a class="el" href="structVIRTUALFILE.html" title="Virtual file definition.">VIRTUALFILE</a> object of file, nullptr if not found </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01652">1652</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01655">1655</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01652">insert_file()</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l01655">insert_file()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l01914">find_original()</a>, <a class="el" href="fuseops_8cc_source.html#l01731">insert_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l01652">insert_file()</a>, and <a class="el" href="fuseops_8cc_source.html#l01486">make_file()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>, <a class="el" href="fuseops_8cc_source.html#l01917">find_original()</a>, <a class="el" href="fuseops_8cc_source.html#l01734">insert_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l01655">insert_file()</a>, and <a class="el" href="fuseops_8cc_source.html#l01489">make_file()</a>.</p>
 
 </div>
 </div>
@@ -1282,9 +1282,9 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns number of files found. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01773">1773</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l01776">1776</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l02420">add_fuse_entry()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a8c364e35c7d38a14177407811e7e0ac2">BLURAY</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a199193ea8b079acaff9a4f9608a4b677">DVD</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00902">FFmpegfs_Format::fileext()</a>, <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, <a class="el" href="fileio_8h_source.html#l00150">VIRTUALFILE::m_destfile</a>, <a class="el" href="fileio_8h_source.html#l00147">VIRTUALFILE::m_flags</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="fileio_8h_source.html#l00146">VIRTUALFILE::m_type</a>, <a class="el" href="buffer_8cc_source.html#l01073">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01011">remove_filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01027">remove_path()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01001">remove_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02406">stat_set_size()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805af9f971586a47f54b626cde5120c3bcd2">VCD</a>, <a class="el" href="fileio_8h_source.html#l00117">VIRTUALFLAG_CUESHEET</a>, and <a class="el" href="fileio_8h_source.html#l00113">VIRTUALFLAG_DIRECTORY</a>.</p>
+<p class="reference">References <a class="el" href="fuseops_8cc_source.html#l02423">add_fuse_entry()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a8c364e35c7d38a14177407811e7e0ac2">BLURAY</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805a199193ea8b079acaff9a4f9608a4b677">DVD</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00901">FFmpegfs_Format::fileext()</a>, <a class="el" href="fuseops_8cc_source.html#l00092">filenames</a>, <a class="el" href="fileio_8h_source.html#l00150">VIRTUALFILE::m_destfile</a>, <a class="el" href="fileio_8h_source.html#l00147">VIRTUALFILE::m_flags</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="fileio_8h_source.html#l00146">VIRTUALFILE::m_type</a>, <a class="el" href="buffer_8cc_source.html#l01075">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01010">remove_filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01026">remove_path()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01000">remove_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02390">stat_set_size()</a>, <a class="el" href="fileio_8h.html#a1199d38534b11312b0210e527499a805af9f971586a47f54b626cde5120c3bcd2">VCD</a>, <a class="el" href="fileio_8h_source.html#l00117">VIRTUALFLAG_CUESHEET</a>, and <a class="el" href="fileio_8h_source.html#l00113">VIRTUALFLAG_DIRECTORY</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00623">check_bluray()</a>, <a class="el" href="dvdparser_8cc_source.html#l00550">check_dvd()</a>, <a class="el" href="vcdparser_8cc_source.html#l00159">check_vcd()</a>, and <a class="el" href="fuseops_8cc_source.html#l00307">ffmpegfs_readdir()</a>.</p>
 
@@ -1308,11 +1308,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <p>Clear transcoder cache. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01096">1096</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01180">1180</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1334,11 +1334,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <p>Run cache maintenance. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01084">1084</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01168">1168</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>, and <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>, and <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>.</p>
 
 </div>
 </div>
@@ -1358,19 +1358,20 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Get transcoder cache path. </p>
+<p>Build the base directory used for the transcoder cache. </p>
+<p>Uses the configured cache path when one was supplied. Otherwise root uses <code>/var/cache</code>, while regular users use <code>$XDG_CACHE_HOME</code> or <code>~/.cache</code>. The package name is appended and the returned path always ends with a path separator.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">path</td><td>- Path to transcoder cache. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">path</td><td>Receives the complete transcoder cache directory path. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00336">336</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00407">407</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00982">append_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01895">expand_path()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00245">FFMPEGFS_PARAMS::m_cachepath</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00981">append_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01881">expand_path()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00245">FFMPEGFS_PARAMS::m_cachepath</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cache_8cc_source.html#l00611">Cache::load_index()</a>, <a class="el" href="buffer_8cc_source.html#l01073">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>, and <a class="el" href="logging_8cc_source.html#l00109">Logging::Logger::~Logger()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cache_8cc_source.html#l00611">Cache::load_index()</a>, <a class="el" href="buffer_8cc_source.html#l01075">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>, and <a class="el" href="logging_8cc_source.html#l00109">Logging::Logger::~Logger()</a>.</p>
 
 </div>
 </div>
@@ -1391,7 +1392,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p>Free transcoder. </p>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00392">392</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00463">463</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, and <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>.</p>
 
@@ -1417,11 +1418,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <p>Initialise transcoder, create cache. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00370">370</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00441">441</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, and <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1450,7 +1451,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l00098">98</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01348">ffmpegfs_init()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01348">ffmpegfs_init()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1478,7 +1479,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="definition">Definition at line <a class="el" href="ffmpegfs_8cc_source.html#l00080">80</a> of file <a class="el" href="ffmpegfs_8cc_source.html">ffmpegfs.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, <a class="el" href="fuseops_8cc_source.html#l01914">find_original()</a>, <a class="el" href="fuseops_8cc_source.html#l01717">flags_to_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l02379">get_format()</a>, <a class="el" href="fuseops_8cc_source.html#l02245">guess_format_idx()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02021">set_defaults()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00237">FFMPEGFS_PARAMS::smart_transcode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, <a class="el" href="vcdparser_8cc_source.html#l00057">create_vcd_virtualfile()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, <a class="el" href="fuseops_8cc_source.html#l01917">find_original()</a>, <a class="el" href="fuseops_8cc_source.html#l01720">flags_to_dir()</a>, <a class="el" href="fuseops_8cc_source.html#l02382">get_format()</a>, <a class="el" href="fuseops_8cc_source.html#l02248">guess_format_idx()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02020">set_defaults()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00237">FFMPEGFS_PARAMS::smart_transcode()</a>.</p>
 
 </div>
 </div>
@@ -1507,7 +1508,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l00100">100</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, <a class="el" href="fuseops_8cc_source.html#l00247">init_fuse_ops()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l01768">ffmpegfs_opt_proc()</a>, <a class="el" href="fuseops_8cc_source.html#l00247">init_fuse_ops()</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1535,7 +1536,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 
 <p class="definition">Definition at line <a class="el" href="fuseops_8cc_source.html#l00102">102</a> of file <a class="el" href="fuseops_8cc_source.html">fuseops.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01399">ffmpegfs_destroy()</a>, <a class="el" href="fuseops_8cc_source.html#l01348">ffmpegfs_init()</a>, <a class="el" href="thread__pool_8cc_source.html#l00049">thread_pool::loop_function_starter()</a>, and <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01399">ffmpegfs_destroy()</a>, <a class="el" href="fuseops_8cc_source.html#l01348">ffmpegfs_init()</a>, <a class="el" href="thread__pool_8cc_source.html#l00049">thread_pool::loop_function_starter()</a>, and <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>.</p>
 
 </div>
 </div>

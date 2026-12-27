@@ -11,7 +11,7 @@ var searchData=
   ['video_5finfo_8',['video_info',['../classFFmpeg__Base.html#a6a555cacce9857bf9348b07ad8205e17',1,'FFmpeg_Base']]],
   ['video_5fsize_9',['video_size',['../classFFmpeg__Transcoder.html#a03d1d37a915852aaa88a62331d729198',1,'FFmpeg_Transcoder']]],
   ['video_5fstream_5finfo_10',['video_stream_info',['../blurayparser_8cc.html#ae764c9147d2f72a7c867f6ab6b989a99',1,'blurayparser.cc']]],
-  ['video_5fstream_5fsetup_11',['video_stream_setup',['../classFFmpeg__Base.html#a7e41229fd1c6188abcb7e2e52aab95b9',1,'FFmpeg_Base']]],
+  ['video_5fstream_5fsetup_11',['video_stream_setup',['../classFFmpeg__Base.html#ab1fb46bde51ce06ca3cca5feba93a498',1,'FFmpeg_Base']]],
   ['virtname_12',['virtname',['../classCache__Entry.html#a5cd583d172f8657b700dc13395756081',1,'Cache_Entry::virtname()'],['../classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070',1,'FFmpeg_Base::virtname()'],['../classFFmpeg__Transcoder.html#aa09c2468c04eb793d4d006b6c79d4073',1,'FFmpeg_Transcoder::virtname()']]],
   ['virtual_5fname_13',['virtual_name',['../fuseops_8cc.html#a6f9d1620e857e2078360c178d991aa38',1,'fuseops.cc']]],
   ['virtualfile_14',['virtualfile',['../classCache__Entry.html#a64a6705c9c8a72f25d86874c76f80b1c',1,'Cache_Entry::virtualfile()'],['../classFileIO.html#a2e330b909423f2118b8482732f50986a',1,'FileIO::virtualfile()']]]

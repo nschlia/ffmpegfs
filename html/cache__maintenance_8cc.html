@@ -179,9 +179,9 @@ Macros</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a38ff4e8521d24425d268ff7b08f594f9" id="r_a38ff4e8521d24425d268ff7b08f594f9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache__maintenance_8cc.html#a38ff4e8521d24425d268ff7b08f594f9">maintenance_handler</a> (int sig, __attribute__((unused)) siginfo_t *si, __attribute__((unused)) void *uc)</td></tr>
-<tr class="memdesc:a38ff4e8521d24425d268ff7b08f594f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run maintenance handler.  <br /></td></tr>
-<tr class="separator:a38ff4e8521d24425d268ff7b08f594f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a247eff6b31bc95f87c95eb2f6ee70ef0" id="r_a247eff6b31bc95f87c95eb2f6ee70ef0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache__maintenance_8cc.html#a247eff6b31bc95f87c95eb2f6ee70ef0">maintenance_handler</a> (int sig, siginfo_t *, void *)</td></tr>
+<tr class="memdesc:a247eff6b31bc95f87c95eb2f6ee70ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run maintenance handler.  <br /></td></tr>
+<tr class="separator:a247eff6b31bc95f87c95eb2f6ee70ef0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d465a59603f2d9616c8b0330f70215b" id="r_a4d465a59603f2d9616c8b0330f70215b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache__maintenance_8cc.html#a4d465a59603f2d9616c8b0330f70215b">start_timer</a> (time_t interval)</td></tr>
 <tr class="memdesc:a4d465a59603f2d9616c8b0330f70215b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the maintenance timer at predefined interval.  <br /></td></tr>
 <tr class="separator:a4d465a59603f2d9616c8b0330f70215b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -355,8 +355,8 @@ Variables</h2></td></tr>
 
 </div>
 </div>
-<a id="a38ff4e8521d24425d268ff7b08f594f9" name="a38ff4e8521d24425d268ff7b08f594f9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a38ff4e8521d24425d268ff7b08f594f9">&#9670;&#160;</a></span>maintenance_handler()</h2>
+<a id="a247eff6b31bc95f87c95eb2f6ee70ef0" name="a247eff6b31bc95f87c95eb2f6ee70ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a247eff6b31bc95f87c95eb2f6ee70ef0">&#9670;&#160;</a></span>maintenance_handler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -373,14 +373,14 @@ Variables</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">__attribute__((unused)) siginfo_t *&#160;</td>
-          <td class="paramname"><em>si</em>, </td>
+          <td class="paramtype">siginfo_t *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">__attribute__((unused)) void *&#160;</td>
-          <td class="paramname"><em>uc</em>&#160;</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -407,7 +407,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="cache__maintenance_8cc_source.html#l00067">67</a> of file <a class="el" href="cache__maintenance_8cc_source.html">cache_maintenance.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00052">master</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00238">master_check()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00042">SIGMAINT</a>, and <a class="el" href="transcode_8cc_source.html#l01084">transcoder_cache_maintenance()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00052">master</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00238">master_check()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00042">SIGMAINT</a>, and <a class="el" href="transcode_8cc_source.html#l01168">transcoder_cache_maintenance()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="cache__maintenance_8cc_source.html#l00089">start_timer()</a>.</p>
 
@@ -514,7 +514,7 @@ Variables</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="cache__maintenance_8cc_source.html#l00089">89</a> of file <a class="el" href="cache__maintenance_8cc_source.html">cache_maintenance.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="cache__maintenance_8cc_source.html#l00041">CLOCKID</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01598">format_time()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00046">mask</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00042">SIGMAINT</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00047">timerid</a>, and <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>.</p>
+<p class="reference">References <a class="el" href="cache__maintenance_8cc_source.html#l00041">CLOCKID</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01584">format_time()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00046">mask</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00042">SIGMAINT</a>, <a class="el" href="cache__maintenance_8cc_source.html#l00047">timerid</a>, and <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="cache__maintenance_8cc_source.html#l00319">start_cache_maintenance()</a>.</p>
 

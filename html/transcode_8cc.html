@@ -278,8 +278,11 @@ Functions</h2></td></tr>
 <tr class="memitem:a679bf32b5378f019409a25b9d955edef" id="r_a679bf32b5378f019409a25b9d955edef"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a679bf32b5378f019409a25b9d955edef">invalidate_stale_cache_file</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, uint32_t segment_no, uint32_t item_no, const char *item_name)</td></tr>
 <tr class="memdesc:a679bf32b5378f019409a25b9d955edef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Invalidate a stale physical cache file and make the entry eligible for recoding.  <br /></td></tr>
 <tr class="separator:a679bf32b5378f019409a25b9d955edef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac09373fb8bb6a45ecd3eefffe2e11043" id="r_ac09373fb8bb6a45ecd3eefffe2e11043"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#ac09373fb8bb6a45ecd3eefffe2e11043">wait_for_active_transcoder</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, uint32_t item_no, const char *item_name)</td></tr>
+<tr class="memdesc:ac09373fb8bb6a45ecd3eefffe2e11043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait until an already active transcoder worker has left the cache entry.  <br /></td></tr>
+<tr class="separator:ac09373fb8bb6a45ecd3eefffe2e11043"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3cd7e2e6abc840f21c8957f2f24425b3" id="r_a3cd7e2e6abc840f21c8957f2f24425b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a3cd7e2e6abc840f21c8957f2f24425b3">transcoder_cache_path</a> (std::string *path)</td></tr>
-<tr class="memdesc:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get transcoder cache path.  <br /></td></tr>
+<tr class="memdesc:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build the base directory used for the transcoder cache.  <br /></td></tr>
 <tr class="separator:a3cd7e2e6abc840f21c8957f2f24425b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab94b13295817a6faab86611c4ed5afc1" id="r_ab94b13295817a6faab86611c4ed5afc1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#ab94b13295817a6faab86611c4ed5afc1">transcoder_init</a> ()</td></tr>
 <tr class="memdesc:ab94b13295817a6faab86611c4ed5afc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise transcoder, create cache.  <br /></td></tr>
@@ -288,34 +291,34 @@ Functions</h2></td></tr>
 <tr class="memdesc:a7b9eeffdb94ced039971a18ef11779c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free transcoder.  <br /></td></tr>
 <tr class="separator:a7b9eeffdb94ced039971a18ef11779c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeaf746244e3f08933d0c1ed855915207" id="r_aeaf746244e3f08933d0c1ed855915207"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#aeaf746244e3f08933d0c1ed855915207">transcoder_cached_filesize</a> (<a class="el" href="fileio_8h.html#ae8356f209b2b74cc385a8d7551f1f27a">LPVIRTUALFILE</a> virtualfile, struct stat *stbuf)</td></tr>
-<tr class="memdesc:aeaf746244e3f08933d0c1ed855915207"><td class="mdescLeft">&#160;</td><td class="mdescRight">Simply get encoded file size (do not create the whole encoder/decoder objects)  <br /></td></tr>
+<tr class="memdesc:aeaf746244e3f08933d0c1ed855915207"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill a stat buffer with the cached or predicted transcoded file size.  <br /></td></tr>
 <tr class="separator:aeaf746244e3f08933d0c1ed855915207"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4b4a6f7de7c8e817105ab07d331936a8" id="r_a4b4a6f7de7c8e817105ab07d331936a8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a4b4a6f7de7c8e817105ab07d331936a8">transcoder_set_filesize</a> (<a class="el" href="fileio_8h.html#ae8356f209b2b74cc385a8d7551f1f27a">LPVIRTUALFILE</a> virtualfile, int64_t duration, <a class="el" href="ffmpeg__utils_8h.html#a17468d10f0c67a4ee7b38aab09d9e096">BITRATE</a> audio_bit_rate, int channels, int sample_rate, AVSampleFormat sample_format, <a class="el" href="ffmpeg__utils_8h.html#a17468d10f0c67a4ee7b38aab09d9e096">BITRATE</a> video_bit_rate, int width, int height, bool interleaved, const AVRational &amp;framerate)</td></tr>
-<tr class="memdesc:a4b4a6f7de7c8e817105ab07d331936a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the file size.  <br /></td></tr>
+<tr class="memdesc:a4b4a6f7de7c8e817105ab07d331936a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate and store the predicted transcoded file size.  <br /></td></tr>
 <tr class="separator:a4b4a6f7de7c8e817105ab07d331936a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a318fb7fd8dac4f1ab7b350972962b89f" id="r_a318fb7fd8dac4f1ab7b350972962b89f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a318fb7fd8dac4f1ab7b350972962b89f">transcoder_predict_filesize</a> (<a class="el" href="fileio_8h.html#ae8356f209b2b74cc385a8d7551f1f27a">LPVIRTUALFILE</a> virtualfile, <a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry)</td></tr>
-<tr class="memdesc:a318fb7fd8dac4f1ab7b350972962b89f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Predict file size.  <br /></td></tr>
+<tr class="memdesc:a318fb7fd8dac4f1ab7b350972962b89f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Probe an input file and update cached media properties.  <br /></td></tr>
 <tr class="separator:a318fb7fd8dac4f1ab7b350972962b89f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a473016e27c83fb4113497baab16ff574" id="r_a473016e27c83fb4113497baab16ff574"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classCache__Entry.html">Cache_Entry</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a473016e27c83fb4113497baab16ff574">transcoder_new</a> (<a class="el" href="fileio_8h.html#ae8356f209b2b74cc385a8d7551f1f27a">LPVIRTUALFILE</a> virtualfile, bool begin_transcode)</td></tr>
-<tr class="memdesc:a473016e27c83fb4113497baab16ff574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate and initialise the transcoder.  <br /></td></tr>
+<tr class="memdesc:a473016e27c83fb4113497baab16ff574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open or create a cache entry for a virtual file.  <br /></td></tr>
 <tr class="separator:a473016e27c83fb4113497baab16ff574"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f7737e72a5cd08de149c65bbafd7fe7" id="r_a8f7737e72a5cd08de149c65bbafd7fe7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a8f7737e72a5cd08de149c65bbafd7fe7">transcoder_read</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, char *buff, size_t offset, size_t len, int *bytes_read, uint32_t segment_no)</td></tr>
-<tr class="memdesc:a8f7737e72a5cd08de149c65bbafd7fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read some bytes from the internal buffer and into the given buffer.  <br /></td></tr>
+<tr class="memdesc:a8f7737e72a5cd08de149c65bbafd7fe7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read bytes from the cache buffer, starting transcoding if needed.  <br /></td></tr>
 <tr class="separator:a8f7737e72a5cd08de149c65bbafd7fe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa23ed05d04f3180fa5622f41fe5f702" id="r_aaa23ed05d04f3180fa5622f41fe5f702"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#aaa23ed05d04f3180fa5622f41fe5f702">transcoder_read_frame</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, char *buff, size_t offset, size_t len, uint32_t frame_no, int *bytes_read, <a class="el" href="fileio_8h.html#ae8356f209b2b74cc385a8d7551f1f27a">LPVIRTUALFILE</a> virtualfile)</td></tr>
-<tr class="memdesc:aaa23ed05d04f3180fa5622f41fe5f702"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one image frame from the internal buffer and into the given buffer.  <br /></td></tr>
+<tr class="memdesc:aaa23ed05d04f3180fa5622f41fe5f702"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one frame from a frame-set cache.  <br /></td></tr>
 <tr class="separator:aaa23ed05d04f3180fa5622f41fe5f702"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa40f1d11c536c0267ff99aa7f2900c6" id="r_afa40f1d11c536c0267ff99aa7f2900c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#afa40f1d11c536c0267ff99aa7f2900c6">transcoder_delete</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry)</td></tr>
-<tr class="memdesc:afa40f1d11c536c0267ff99aa7f2900c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free the cache entry structure.  <br /></td></tr>
+<tr class="memdesc:afa40f1d11c536c0267ff99aa7f2900c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close a cache entry previously returned by <a class="el" href="transcode_8h.html#a473016e27c83fb4113497baab16ff574" title="Open or create a cache entry for a virtual file.">transcoder_new()</a>.  <br /></td></tr>
 <tr class="separator:afa40f1d11c536c0267ff99aa7f2900c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa5d36e6c898b599099ee24f3bc6b7585" id="r_aa5d36e6c898b599099ee24f3bc6b7585"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#aa5d36e6c898b599099ee24f3bc6b7585">transcoder_get_size</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry)</td></tr>
-<tr class="memdesc:aa5d36e6c898b599099ee24f3bc6b7585"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return size of output file, as computed by encoder.  <br /></td></tr>
-<tr class="separator:aa5d36e6c898b599099ee24f3bc6b7585"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a468eb01121d4423140ee45906d15c1a0" id="r_a468eb01121d4423140ee45906d15c1a0"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a468eb01121d4423140ee45906d15c1a0">transcoder_get_size</a> (const <a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry)</td></tr>
+<tr class="memdesc:a468eb01121d4423140ee45906d15c1a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the logical size of a transcoded cache entry.  <br /></td></tr>
+<tr class="separator:a468eb01121d4423140ee45906d15c1a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad7868030f5aead82e78204b1b4c6e8ba" id="r_ad7868030f5aead82e78204b1b4c6e8ba"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#ad7868030f5aead82e78204b1b4c6e8ba">transcoder_buffer_watermark</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, uint32_t segment_no)</td></tr>
-<tr class="memdesc:ad7868030f5aead82e78204b1b4c6e8ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current watermark of the file while transcoding.  <br /></td></tr>
+<tr class="memdesc:ad7868030f5aead82e78204b1b4c6e8ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of bytes materialised for a cache item.  <br /></td></tr>
 <tr class="separator:ad7868030f5aead82e78204b1b4c6e8ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a82aa9ff8545f292b3236f9de19f4c65d" id="r_a82aa9ff8545f292b3236f9de19f4c65d"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#a82aa9ff8545f292b3236f9de19f4c65d">transcoder_buffer_tell</a> (<a class="el" href="classCache__Entry.html">Cache_Entry</a> *cache_entry, uint32_t segment_no)</td></tr>
-<tr class="memdesc:a82aa9ff8545f292b3236f9de19f4c65d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current file position in the file.  <br /></td></tr>
+<tr class="memdesc:a82aa9ff8545f292b3236f9de19f4c65d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the current write position for a cache item.  <br /></td></tr>
 <tr class="separator:a82aa9ff8545f292b3236f9de19f4c65d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa523c3a9437882cd71e010577aab8249" id="r_aa523c3a9437882cd71e010577aab8249"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="transcode_8cc.html#aa523c3a9437882cd71e010577aab8249">transcoder_exit</a> ()</td></tr>
 <tr class="memdesc:aa523c3a9437882cd71e010577aab8249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exit transcoding.  <br /></td></tr>
@@ -416,11 +419,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns true if the requested data can be read from the cache. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00306">306</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00368">368</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00246">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, and <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00265">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="cache__entry_8cc_source.html#l00470">Cache_Entry::is_finished_success()</a>, and <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00087">transcode_until()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00088">transcode_until()</a>.</p>
 
 </div>
 </div>
@@ -483,11 +486,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Always returns false, so the caller can directly use it as a cache-miss result. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00246">246</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00265">265</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00912">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ab50339a10e1de285ac99d4c3990b8693">NONE</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00911">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ab50339a10e1de285ac99d4c3990b8693">NONE</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00306">cached_item_available()</a>, <a class="el" href="transcode_8cc_source.html#l00677">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00368">cached_item_available()</a>, <a class="el" href="transcode_8cc_source.html#l00748">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>.</p>
 
 </div>
 </div>
@@ -549,7 +552,7 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry associated with the transcoder worker. If this is <code>nullptr</code>, no message is emitted. </td></tr>
-    <tr><td class="paramname">transcoder</td><td>Transcoder instance associated with the worker run. Used to obtain the virtual file name for final status logging. </td></tr>
+    <tr><td class="paramname">transcoder</td><td>Transcoder instance used to decide whether this was a seeked partial multi-format run. </td></tr>
     <tr><td class="paramname">timeout</td><td>Set to <code>true</code> if transcoding was aborted because the inactivity timeout expired. </td></tr>
     <tr><td class="paramname">success</td><td>Set to <code>true</code> if transcoding completed successfully. </td></tr>
     <tr><td class="paramname">start_time</td><td>Monotonic start time captured when the transcoder worker started; used to calculate elapsed runtime for successful transcodes. </td></tr>
@@ -557,11 +560,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01392">1392</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01476">1476</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01136">ffmpeg_geterror()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="ffmpegfs_8h_source.html#l00240">FFMPEGFS_PARAMS::m_max_inactive_abort</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01135">ffmpeg_geterror()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="ffmpegfs_8h_source.html#l00240">FFMPEGFS_PARAMS::m_max_inactive_abort</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01455">transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01539">transcoder_thread()</a>.</p>
 
 </div>
 </div>
@@ -616,11 +619,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00214">214</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00233">233</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="cache__entry_8cc_source.html#l00465">Cache_Entry::is_finished_incomplete()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ab50339a10e1de285ac99d4c3990b8693">NONE</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00677">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00088">transcode_until()</a>, <a class="el" href="transcode_8cc_source.html#l00748">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>.</p>
 
 </div>
 </div>
@@ -658,11 +661,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, otherwise errno-compatible error code. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00504">504</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00575">575</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="fileio_8cc_source.html#l00045">VIRTUALFILE::get_segment_count()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00912">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache__entry_8h_source.html#l00273">Cache_Entry::m_active_mutex</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="fuseops_8cc_source.html#l00102">tp</a>, <a class="el" href="transcode_8cc_source.html#l00469">transcoder_predict_filesize()</a>, <a class="el" href="transcode_8cc_source.html#l01455">transcoder_thread()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="fileio_8cc_source.html#l00045">VIRTUALFILE::get_segment_count()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00911">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache__entry_8h_source.html#l00273">Cache_Entry::m_active_mutex</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="fuseops_8cc_source.html#l00102">tp</a>, <a class="el" href="transcode_8cc_source.html#l00540">transcoder_predict_filesize()</a>, <a class="el" href="transcode_8cc_source.html#l01539">transcoder_thread()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00590">transcoder_new()</a>, <a class="el" href="transcode_8cc_source.html#l00677">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00088">transcode_until()</a>, <a class="el" href="transcode_8cc_source.html#l00661">transcoder_new()</a>, <a class="el" href="transcode_8cc_source.html#l00748">transcoder_read()</a>, and <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>.</p>
 
 </div>
 </div>
@@ -724,11 +727,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>On success, returns true; on error, returns false </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01116">1116</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01200">1200</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="cache__entry_8cc_source.html#l00085">Cache_Entry::clear()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06760">FFmpeg_Transcoder::closeio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca6b3ee79bed48f0e0cff1f9ce9ed18d30">DEC_EOF</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca021a188cd72cdeae6c402109864378a5">DEC_ERROR</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca82234ebbafaf33c3e4efbc65c821f71d">DEC_SUCCESS</a>, <a class="el" href="cache__entry_8cc_source.html#l00331">Cache_Entry::decode_timeout()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00892">FFmpegfs_Format::desttype()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06484">FFmpeg_Transcoder::duration()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01651">format_size()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01598">format_time()</a>, <a class="el" href="transcode_8cc_source.html#l00050">GRANULARITY</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06540">FFmpeg_Transcoder::id3v1tag()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07096">FFmpeg_Transcoder::is_frameset()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07108">FFmpeg_Transcoder::is_hls()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00912">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00279">Cache_Entry::m_id3v1</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="ffmpegfs_8h_source.html#l00239">FFMPEGFS_PARAMS::m_max_inactive_suspend</a>, <a class="el" href="ffmpegfs_8h_source.html#l00242">FFMPEGFS_PARAMS::m_prebuffer_size</a>, <a class="el" href="ffmpegfs_8h_source.html#l00241">FFMPEGFS_PARAMS::m_prebuffer_time</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02544">mssleep()</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ab50339a10e1de285ac99d4c3990b8693">NONE</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00861">FFmpeg_Transcoder::open_output_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06489">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05571">FFmpeg_Transcoder::process_single_fr()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l08161">FFmpeg_Transcoder::pts()</a>, <a class="el" href="cache__entry_8cc_source.html#l00361">Cache_Entry::ref_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06499">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07051">FFmpeg_Transcoder::stack_seek_frame()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07067">FFmpeg_Transcoder::stack_seek_segment()</a>, <a class="el" href="cache__entry_8cc_source.html#l00326">Cache_Entry::suspend_timeout()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l00161">transcode_finish()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06494">FFmpeg_Transcoder::video_frame_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="cache__entry_8cc_source.html#l00085">Cache_Entry::clear()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07035">FFmpeg_Transcoder::closeio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca6b3ee79bed48f0e0cff1f9ce9ed18d30">DEC_EOF</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca021a188cd72cdeae6c402109864378a5">DEC_ERROR</a>, <a class="el" href="ffmpeg__transcoder_8h.html#ac7b7ff5fbecde5342c9a7b05c2b6af7ca82234ebbafaf33c3e4efbc65c821f71d">DEC_SUCCESS</a>, <a class="el" href="cache__entry_8cc_source.html#l00331">Cache_Entry::decode_timeout()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00891">FFmpegfs_Format::desttype()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06759">FFmpeg_Transcoder::duration()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01637">format_size()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01584">format_time()</a>, <a class="el" href="transcode_8cc_source.html#l00050">GRANULARITY</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06815">FFmpeg_Transcoder::id3v1tag()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07362">FFmpeg_Transcoder::is_frameset()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07374">FFmpeg_Transcoder::is_hls()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00911">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00279">Cache_Entry::m_id3v1</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="ffmpegfs_8h_source.html#l00239">FFMPEGFS_PARAMS::m_max_inactive_suspend</a>, <a class="el" href="ffmpegfs_8h_source.html#l00242">FFMPEGFS_PARAMS::m_prebuffer_size</a>, <a class="el" href="ffmpegfs_8h_source.html#l00241">FFMPEGFS_PARAMS::m_prebuffer_time</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02528">mssleep()</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ab50339a10e1de285ac99d4c3990b8693">NONE</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00861">FFmpeg_Transcoder::open_output_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06764">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05805">FFmpeg_Transcoder::process_single_fr()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l08427">FFmpeg_Transcoder::pts()</a>, <a class="el" href="cache__entry_8cc_source.html#l00361">Cache_Entry::ref_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06774">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07317">FFmpeg_Transcoder::stack_seek_frame()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07333">FFmpeg_Transcoder::stack_seek_segment()</a>, <a class="el" href="cache__entry_8cc_source.html#l00326">Cache_Entry::suspend_timeout()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l00180">transcode_finish()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06769">FFmpeg_Transcoder::video_frame_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01455">transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01539">transcoder_thread()</a>.</p>
 
 </div>
 </div>
@@ -776,11 +779,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>On success, returns 0; on error, a negative AVERROR value. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00161">161</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00180">180</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06484">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06504">FFmpeg_Transcoder::encode_finish()</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429a677faa2b5f198d066c6e6586f7719a80">FINISHED_INCOMPLETE</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ad98329da71a28c7b7b7dd89fe4909c40">FINISHED_SUCCESS</a>, <a class="el" href="cache__entry_8cc_source.html#l00271">Cache_Entry::flush()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01710">format_result_size_ex()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01690">format_size_ex()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07120">FFmpeg_Transcoder::have_seeked()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07083">FFmpeg_Transcoder::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06499">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06494">FFmpeg_Transcoder::video_frame_count()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06791">FFmpeg_Transcoder::virtname()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06759">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06779">FFmpeg_Transcoder::encode_finish()</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429a677faa2b5f198d066c6e6586f7719a80">FINISHED_INCOMPLETE</a>, <a class="el" href="cache_8h.html#a4a32a646521d02ddc7897ffabe261429ad98329da71a28c7b7b7dd89fe4909c40">FINISHED_SUCCESS</a>, <a class="el" href="cache__entry_8cc_source.html#l00271">Cache_Entry::flush()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01696">format_result_size_ex()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01676">format_size_ex()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07386">FFmpeg_Transcoder::have_seeked()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07349">FFmpeg_Transcoder::is_multiformat()</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00086">CACHE_INFO::m_result</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06774">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06769">FFmpeg_Transcoder::video_frame_count()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07066">FFmpeg_Transcoder::virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01116">transcode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01200">transcode()</a>.</p>
 
 </div>
 </div>
@@ -842,11 +845,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>On success, returns true. Returns false if an error occurred. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00087">87</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00088">88</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00306">cached_item_available()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02544">mssleep()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00368">cached_item_available()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02528">mssleep()</a>, <a class="el" href="transcode_8cc_source.html#l00233">reopen_finished_incomplete_cache()</a>, <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00677">transcoder_read()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00748">transcoder_read()</a>.</p>
 
 </div>
 </div>
@@ -876,17 +879,17 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Return the current file position in the file. </p>
+<p>Return the current write position for a cache item. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>- HLS segment file number. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry to query. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>HLS segment number, or 0 for the normal cache file. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns the current file position </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Current cache write position in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01074">1074</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01158">1158</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>.</p>
 
@@ -918,18 +921,18 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Return the current watermark of the file while transcoding. </p>
-<p>While transcoding, this value reflects the current size of the transcoded file. This is the maximum byte offset until the file can be read so far.</p>
+<p>Return the number of bytes materialised for a cache item. </p>
+<p>While transcoding, this value reflects the current size of the transcoded file or HLS segment. This is the maximum byte offset that can be read so far.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>- HLS segment file number. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry to query. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>HLS segment number, or 0 for the normal cache file. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns the current watermark </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Current cache watermark in bytes. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01069">1069</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01153">1153</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>.</p>
 
@@ -953,11 +956,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <p>Clear transcoder cache. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01096">1096</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01180">1180</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -979,11 +982,11 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
 <p>Run cache maintenance. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01084">1084</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01168">1168</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>, and <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>, and <a class="el" href="cache__maintenance_8cc_source.html#l00067">maintenance_handler()</a>.</p>
 
 </div>
 </div>
@@ -1003,19 +1006,20 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Get transcoder cache path. </p>
+<p>Build the base directory used for the transcoder cache. </p>
+<p>Uses the configured cache path when one was supplied. Otherwise root uses <code>/var/cache</code>, while regular users use <code>$XDG_CACHE_HOME</code> or <code>~/.cache</code>. The package name is appended and the returned path always ends with a path separator.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[out]</td><td class="paramname">path</td><td>- Path to transcoder cache. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">path</td><td>Receives the complete transcoder cache directory path. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00336">336</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00407">407</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00982">append_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01895">expand_path()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00245">FFMPEGFS_PARAMS::m_cachepath</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00981">append_sep()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01881">expand_path()</a>, <a class="el" href="ffmpegfs_8h_source.html#l00245">FFMPEGFS_PARAMS::m_cachepath</a>, and <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="cache_8cc_source.html#l00611">Cache::load_index()</a>, <a class="el" href="buffer_8cc_source.html#l01073">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02071">print_params()</a>, and <a class="el" href="logging_8cc_source.html#l00109">Logging::Logger::~Logger()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="cache_8cc_source.html#l00611">Cache::load_index()</a>, <a class="el" href="buffer_8cc_source.html#l01075">Buffer::make_cachefile_name()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l02068">print_params()</a>, and <a class="el" href="logging_8cc_source.html#l00109">Logging::Logger::~Logger()</a>.</p>
 
 </div>
 </div>
@@ -1045,19 +1049,20 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Simply get encoded file size (do not create the whole encoder/decoder objects) </p>
+<p>Fill a stat buffer with the cached or predicted transcoded file size. </p>
+<p>Uses the encoded size when the file has already been transcoded. If no encoded size is known yet, the predicted transcoded size is used instead.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">virtualfile</td><td>- virtual file object to open </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">stbuf</td><td>- stat struct filled in with the size of the cached file </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">virtualfile</td><td>Virtual file whose cached size should be queried. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">stbuf</td><td>Stat buffer whose size field is updated on success. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Returns true if file was found in cache, false if not (stbuf will be unchanged) </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns <code>true</code> when a cached or predicted size was available; otherwise <code>false</code> and <code>stbuf</code> is left unchanged. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00402">402</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00473">473</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l02406">stat_set_size()</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00083">CACHE_INFO::m_encoded_filesize</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, and <a class="el" href="ffmpeg__utils_8cc_source.html#l02390">stat_set_size()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>, and <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>.</p>
 
@@ -1079,21 +1084,20 @@ Copyright (C) 2017-2026 FFmpeg support by Norbert Schlia (<a href="#" onclick="l
       </table>
 </div><div class="memdoc">
 
-<p>Free the cache entry structure. </p>
-<p>Call this to free the cache entry structure. <br  />
-The structure is reference counted, after calling this function, if the cache entry is not use by another thread, the cache entry may no longer be valid.</p>
+<p>Close a cache entry previously returned by <a class="el" href="transcode_8h.html#a473016e27c83fb4113497baab16ff574" title="Open or create a cache entry for a virtual file.">transcoder_new()</a>. </p>
+<p>The structure is reference counted. After calling this function, the pointer may no longer be valid if no other thread keeps the cache entry open.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry to close. </td></tr>
   </table>
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01059">1059</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01143">1143</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l01313">ffmpegfs_release()</a>, <a class="el" href="fuseops_8cc_source.html#l01426">get_source_properties()</a>, and <a class="el" href="fuseops_8cc_source.html#l02170">kick_next()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l01313">ffmpegfs_release()</a>, <a class="el" href="fuseops_8cc_source.html#l01429">get_source_properties()</a>, and <a class="el" href="fuseops_8cc_source.html#l02173">kick_next()</a>.</p>
 
 </div>
 </div>
@@ -1115,11 +1119,11 @@ The structure is reference counted, after calling this function, if the cache en
 <p>Exit transcoding. </p>
 <p>Send signal to exit transcoding (ending all transcoder threads). </p>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01079">1079</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01163">1163</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01399">ffmpegfs_destroy()</a>, and <a class="el" href="fuseops_8cc_source.html#l02208">sighandler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01399">ffmpegfs_destroy()</a>, and <a class="el" href="fuseops_8cc_source.html#l02211">sighandler()</a>.</p>
 
 </div>
 </div>
@@ -1140,7 +1144,7 @@ The structure is reference counted, after calling this function, if the cache en
 
 <p>Free transcoder. </p>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00392">392</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00463">463</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, and <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>.</p>
 
@@ -1148,8 +1152,8 @@ The structure is reference counted, after calling this function, if the cache en
 
 </div>
 </div>
-<a id="aa5d36e6c898b599099ee24f3bc6b7585" name="aa5d36e6c898b599099ee24f3bc6b7585"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa5d36e6c898b599099ee24f3bc6b7585">&#9670;&#160;</a></span>transcoder_get_size()</h2>
+<a id="a468eb01121d4423140ee45906d15c1a0" name="a468eb01121d4423140ee45906d15c1a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a468eb01121d4423140ee45906d15c1a0">&#9670;&#160;</a></span>transcoder_get_size()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1157,24 +1161,24 @@ The structure is reference counted, after calling this function, if the cache en
         <tr>
           <td class="memname">size_t transcoder_get_size </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classCache__Entry.html">Cache_Entry</a> *&#160;</td>
+          <td class="paramtype">const <a class="el" href="classCache__Entry.html">Cache_Entry</a> *&#160;</td>
           <td class="paramname"><em>cache_entry</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return size of output file, as computed by encoder. </p>
-<p>Returns the file size, either the predicted size (which may be inaccurate) or the real size (which is only available once the file was completely recoded).</p>
+<p>Return the logical size of a transcoded cache entry. </p>
+<p>Returns the file size, either the predicted size, which may be inaccurate, or the real size, which is only available once the file was completely recoded.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry to query. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>The size of the file. Function never fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Logical cached or predicted transcoded size in bytes. Function never fails. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01064">1064</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01148">1148</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="cache__entry_8cc_source.html#l00285">Cache_Entry::size()</a>.</p>
 
@@ -1200,11 +1204,11 @@ The structure is reference counted, after calling this function, if the cache en
 <p>Initialise transcoder, create cache. </p>
 <dl class="section return"><dt>Returns</dt><dd>Returns true on success; false on error. Check errno for details. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00370">370</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00441">441</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, and <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02374">main()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpegfs_8cc_source.html#l02371">main()</a>.</p>
 
 </div>
 </div>
@@ -1234,22 +1238,22 @@ The structure is reference counted, after calling this function, if the cache en
       </table>
 </div><div class="memdoc">
 
-<p>Allocate and initialise the transcoder. </p>
-<p>Opens a file and starts the decoding thread if begin_transcode is true. File will be scanned to detect bit rate, duration etc. only if begin_transcode is false.</p>
+<p>Open or create a cache entry for a virtual file. </p>
+<p>Opens the cache entry, refreshes cached metadata, clears outdated cache data, optionally starts transcoding immediately, or otherwise probes enough source information to provide predicted size and segment metadata.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">virtualfile</td><td>- virtual file object to open </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">begin_transcode</td><td>- if true, transcoding starts, if false file will be scanned only </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">virtualfile</td><td>Virtual file represented by the cache entry. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">begin_transcode</td><td>Start the transcoder worker immediately when <code>true</code>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On success, returns cache entry object. On error, returns nullptr and sets errno accordingly. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to the opened cache entry, or <code>nullptr</code> on error with <code>errno</code> set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00590">590</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00661">661</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="buffer_8h_source.html#l00047">CACHE_CLOSE_DELETE</a>, <a class="el" href="cache__entry_8cc_source.html#l00085">Cache_Entry::clear()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="fileio_8cc_source.html#l00045">VIRTUALFILE::get_segment_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00470">Cache_Entry::is_finished_success()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00912">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache__entry_8cc_source.html#l00351">Cache_Entry::lock()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="ffmpegfs_8h_source.html#l00246">FFMPEGFS_PARAMS::m_disable_cache</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="fileio_8h_source.html#l00156">VIRTUALFILE::m_duration</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="fileio_8h_source.html#l00157">VIRTUALFILE::m_predicted_size</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="fileio_8h_source.html#l00158">VIRTUALFILE::m_video_frame_count</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="cache__entry_8cc_source.html#l00376">Cache_Entry::outdated()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="transcode_8cc_source.html#l00469">transcoder_predict_filesize()</a>, <a class="el" href="cache__entry_8cc_source.html#l00356">Cache_Entry::unlock()</a>, and <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="buffer_8h_source.html#l00047">CACHE_CLOSE_DELETE</a>, <a class="el" href="cache__entry_8cc_source.html#l00085">Cache_Entry::clear()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="cache__entry_8cc_source.html#l00336">Cache_Entry::filename()</a>, <a class="el" href="fileio_8cc_source.html#l00045">VIRTUALFILE::get_segment_count()</a>, <a class="el" href="logging_8h_source.html#l00201">Logging::info()</a>, <a class="el" href="cache__entry_8cc_source.html#l00470">Cache_Entry::is_finished_success()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00911">FFmpegfs_Format::is_multiformat()</a>, <a class="el" href="cache__entry_8cc_source.html#l00351">Cache_Entry::lock()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="ffmpegfs_8h_source.html#l00246">FFMPEGFS_PARAMS::m_disable_cache</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="fileio_8h_source.html#l00156">VIRTUALFILE::m_duration</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="fileio_8h_source.html#l00157">VIRTUALFILE::m_predicted_size</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="fileio_8h_source.html#l00158">VIRTUALFILE::m_video_frame_count</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="cache__entry_8cc_source.html#l00376">Cache_Entry::outdated()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="transcode_8cc_source.html#l00540">transcoder_predict_filesize()</a>, <a class="el" href="cache__entry_8cc_source.html#l00356">Cache_Entry::unlock()</a>, and <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>, <a class="el" href="fuseops_8cc_source.html#l01426">get_source_properties()</a>, and <a class="el" href="fuseops_8cc_source.html#l02170">kick_next()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l00548">ffmpegfs_getattr()</a>, <a class="el" href="fuseops_8cc_source.html#l00977">ffmpegfs_open()</a>, <a class="el" href="fuseops_8cc_source.html#l01429">get_source_properties()</a>, and <a class="el" href="fuseops_8cc_source.html#l02173">kick_next()</a>.</p>
 
 </div>
 </div>
@@ -1279,21 +1283,22 @@ The structure is reference counted, after calling this function, if the cache en
       </table>
 </div><div class="memdoc">
 
-<p>Predict file size. </p>
+<p>Probe an input file and update cached media properties. </p>
+<p>Opens the source with FFmpeg, reads the predicted transcoded size, duration, video frame count, and HLS/frame-set segment count, then stores those values in the cache entry when one was supplied.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">virtualfile</td><td>- virtual file object to open </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">virtualfile</td><td>Virtual file to inspect. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">cache_entry</td><td>Optional cache entry to update with probed values. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On error, returns false (size could not be predicted) or true on success </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns <code>true</code> when probing succeeded; otherwise <code>false</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00469">469</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00540">540</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06760">FFmpeg_Transcoder::closeio()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06484">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06781">FFmpeg_Transcoder::filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01690">format_size_ex()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06489">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06499">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06494">FFmpeg_Transcoder::video_frame_count()</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07035">FFmpeg_Transcoder::closeio()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06759">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07056">FFmpeg_Transcoder::filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01676">format_size_ex()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00081">CACHE_INFO::m_duration</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="cache_8h_source.html#l00085">CACHE_INFO::m_segment_count</a>, <a class="el" href="cache_8h_source.html#l00084">CACHE_INFO::m_video_frame_count</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06764">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06774">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06769">FFmpeg_Transcoder::video_frame_count()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>, and <a class="el" href="transcode_8cc_source.html#l00590">transcoder_new()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>, and <a class="el" href="transcode_8cc_source.html#l00661">transcoder_new()</a>.</p>
 
 </div>
 </div>
@@ -1347,26 +1352,24 @@ The structure is reference counted, after calling this function, if the cache en
       </table>
 </div><div class="memdoc">
 
-<p>Read some bytes from the internal buffer and into the given buffer. </p>
-<dl class="section note"><dt>Note</dt><dd>buff must be large enough to hold len number of bytes. </dd>
-<dd>
-Returns number of bytes read, may be less than len bytes. </dd></dl>
+<p>Read bytes from the cache buffer, starting transcoding if needed. </p>
+<p>Handles normal file reads and HLS segment reads. Missing HLS segments, stale cache files, and incomplete partial HLS caches are repaired on demand. The function waits until the requested byte range is available, then copies as much data as possible into the caller-provided buffer.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>- will be filled in with data read </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">offset</td><td>- byte offset to start reading at </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>- length of data chunk to be read. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">bytes_read</td><td>- Bytes read from transcoder. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>- HLS segment file number. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry to read from. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>Destination buffer. Must be large enough for <code>len</code> bytes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">offset</td><td>Byte offset within the requested cache item. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Maximum number of bytes to read. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">bytes_read</td><td>Receives the number of bytes copied to <code>buff</code>. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">segment_no</td><td>HLS segment number, or 0 for a normal single-output file. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On success, returns true. On error, returns false and sets errno accordingly. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns <code>true</code> on success; otherwise <code>false</code> with <code>errno</code> set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00677">677</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00748">748</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="buffer_8h_source.html#l00049">CACHE_FLAG_RO</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02075">check_ignore()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00907">FFmpegfs_Format::filetype()</a>, <a class="el" href="id3v1tag_8h_source.html#l00058">ID3V1_TAG_LENGTH</a>, <a class="el" href="transcode_8cc_source.html#l00246">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="cache__entry_8cc_source.html#l00465">Cache_Entry::is_finished_incomplete()</a>, <a class="el" href="cache__entry_8cc_source.html#l00470">Cache_Entry::is_finished_success()</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00279">Cache_Entry::m_id3v1</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="ffmpegfs_8h_source.html#l00214">FFMPEGFS_PARAMS::m_min_seek_time_diff</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="ffmpegfs_8h_source.html#l00213">FFMPEGFS_PARAMS::m_segment_duration</a>, <a class="el" href="ffmpegfs_8h_source.html#l00258">FFMPEGFS_PARAMS::m_win_smb_fix</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="cache__entry_8cc_source.html#l00455">Cache_Entry::read_count()</a>, <a class="el" href="transcode_8cc_source.html#l00214">reopen_finished_incomplete_cache()</a>, <a class="el" href="cache__entry_8cc_source.html#l00285">Cache_Entry::size()</a>, <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="transcode_8cc_source.html#l00087">transcode_until()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="cache__entry_8cc_source.html#l00450">Cache_Entry::update_read_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="buffer_8h_source.html#l00049">CACHE_FLAG_RO</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02061">check_ignore()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00906">FFmpegfs_Format::filetype()</a>, <a class="el" href="id3v1tag_8h_source.html#l00058">ID3V1_TAG_LENGTH</a>, <a class="el" href="transcode_8cc_source.html#l00265">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="cache__entry_8cc_source.html#l00465">Cache_Entry::is_finished_incomplete()</a>, <a class="el" href="cache__entry_8cc_source.html#l00470">Cache_Entry::is_finished_success()</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00279">Cache_Entry::m_id3v1</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="ffmpegfs_8h_source.html#l00214">FFMPEGFS_PARAMS::m_min_seek_time_diff</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="ffmpegfs_8h_source.html#l00213">FFMPEGFS_PARAMS::m_segment_duration</a>, <a class="el" href="ffmpegfs_8h_source.html#l00258">FFMPEGFS_PARAMS::m_win_smb_fix</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="cache__entry_8cc_source.html#l00455">Cache_Entry::read_count()</a>, <a class="el" href="transcode_8cc_source.html#l00233">reopen_finished_incomplete_cache()</a>, <a class="el" href="cache__entry_8cc_source.html#l00285">Cache_Entry::size()</a>, <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="transcode_8cc_source.html#l00088">transcode_until()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="cache__entry_8cc_source.html#l00450">Cache_Entry::update_read_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, <a class="el" href="cache__entry_8cc_source.html#l00445">Cache_Entry::virtualfile()</a>, <a class="el" href="transcode_8cc_source.html#l00331">wait_for_active_transcoder()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01101">ffmpegfs_read()</a>.</p>
 
@@ -1428,27 +1431,25 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Read one image frame from the internal buffer and into the given buffer. </p>
-<dl class="section note"><dt>Note</dt><dd>buff must be large enough to hold len number of bytes. </dd>
-<dd>
-Returns number of bytes read, may be less than len bytes. </dd></dl>
+<p>Read one frame from a frame-set cache. </p>
+<p>Reads the requested frame directly from the frame-set cache when available. If the frame is missing, the requested frame number is stacked and the transcoder is started or restarted to generate it. The virtual file stat size is updated to the materialised frame size.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td>- corresponding cache entry </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>- will be filled in with data read </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">offset</td><td>- byte offset to start reading at </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>- length of data chunk to be read. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">frame_no</td><td>- Number of frame to return. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">bytes_read</td><td>- Bytes read from transcoder. </td></tr>
-    <tr><td class="paramdir">[in,out]</td><td class="paramname">virtualfile</td><td>- Birtual file object of image, may be modified. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry containing the frame set. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">buff</td><td>Destination buffer. Must be large enough for <code>len</code> bytes. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">offset</td><td>Byte offset within the requested frame. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">len</td><td>Maximum number of bytes to read. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">frame_no</td><td>Frame number to read. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">bytes_read</td><td>Receives the number of bytes copied to <code>buff</code>. </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">virtualfile</td><td>Virtual frame file whose stat size is updated. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On success, returns true. On error, returns false and sets errno accordingly. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns <code>true</code> on success; otherwise <code>false</code> with <code>errno</code> set. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00892">892</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00976">976</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="buffer_8h_source.html#l00049">CACHE_FLAG_RO</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="transcode_8cc_source.html#l00050">GRANULARITY</a>, <a class="el" href="transcode_8cc_source.html#l00246">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02544">mssleep()</a>, <a class="el" href="transcode_8cc_source.html#l00214">reopen_finished_incomplete_cache()</a>, <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02406">stat_set_size()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l00052">TOTAL_RETRIES</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="cache__entry_8cc_source.html#l00450">Cache_Entry::update_read_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="buffer_8h_source.html#l00049">CACHE_FLAG_RO</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="transcode_8cc_source.html#l00050">GRANULARITY</a>, <a class="el" href="transcode_8cc_source.html#l00265">invalidate_stale_cache_file()</a>, <a class="el" href="cache__entry_8cc_source.html#l00460">Cache_Entry::is_finished()</a>, <a class="el" href="cache__entry_8h_source.html#l00271">Cache_Entry::m_buffer</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="fileio_8h_source.html#l00153">VIRTUALFILE::m_st</a>, <a class="el" href="cache__entry_8h_source.html#l00275">Cache_Entry::m_suspend_timeout</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02528">mssleep()</a>, <a class="el" href="transcode_8cc_source.html#l00233">reopen_finished_incomplete_cache()</a>, <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l02390">stat_set_size()</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l00052">TOTAL_RETRIES</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="cache__entry_8cc_source.html#l00149">Cache_Entry::update_access()</a>, <a class="el" href="cache__entry_8cc_source.html#l00450">Cache_Entry::update_read_count()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="fuseops_8cc_source.html#l01101">ffmpegfs_read()</a>.</p>
 
@@ -1534,28 +1535,29 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
       </table>
 </div><div class="memdoc">
 
-<p>Set the file size. </p>
+<p>Calculate and store the predicted transcoded file size. </p>
+<p>Estimates the output size from stream duration, selected output format, audio parameters, video parameters, and container overhead. The result is stored both in the cache entry and in the virtual file.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">virtualfile</td><td>- virtual file object to open. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">duration</td><td>- duration of the file, in AV_TIME_BASE fractional seconds. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">audio_bit_rate</td><td>- average bitrate of audio data (in bits per second). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">channels</td><td>- number of channels (1: mono, 2: stereo, or more). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">sample_rate</td><td>- number of audio samples per second. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">sample_format</td><td>- Selected sample format </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">video_bit_rate</td><td>- average bitrate of video data (in bits per second). </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">width</td><td>- video width in pixels. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">height</td><td>- video height in pixels. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">interleaved</td><td>- true if video is interleaved, false if not. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">framerate</td><td>- frame rate per second (e.g. 24, 25, 30...). </td></tr>
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">virtualfile</td><td>Virtual file whose predicted size should be set. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">duration</td><td>Media duration in FFmpeg time base units. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">audio_bit_rate</td><td>Target audio bit rate in bits per second. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">channels</td><td>Number of audio channels. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sample_rate</td><td>Audio sample rate in Hz. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">sample_format</td><td>Audio sample format. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">video_bit_rate</td><td>Target video bit rate in bits per second. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">width</td><td>Video width in pixels. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">height</td><td>Video height in pixels. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">interleaved</td><td>Set to <code>true</code> for interleaved video output. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">framerate</td><td>Video frame rate. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On error, returns false (size could not be set) or true on success. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Returns <code>true</code> after updating the prediction; otherwise <code>false</code>. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00429">429</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00500">500</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00947">FFmpegfs_Format::audio_codec()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06059">FFmpeg_Transcoder::audio_size()</a>, <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00892">FFmpegfs_Format::desttype()</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00907">FFmpegfs_Format::filetype()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01690">format_size_ex()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01374">get_codec_name()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01475">get_filetype_text()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="fileio_8h_source.html#l00157">VIRTUALFILE::m_predicted_size</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06335">FFmpeg_Transcoder::total_overhead()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00932">FFmpegfs_Format::video_codec()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06251">FFmpeg_Transcoder::video_size()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
+<p class="reference">References <a class="el" href="ffmpeg__utils_8cc_source.html#l00946">FFmpegfs_Format::audio_codec()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06334">FFmpeg_Transcoder::audio_size()</a>, <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00242">FFMPEGFS_PARAMS::current_format()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00891">FFmpegfs_Format::desttype()</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00906">FFmpegfs_Format::filetype()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01676">format_size_ex()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01360">get_codec_name()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01461">get_filetype_text()</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00082">CACHE_INFO::m_predicted_filesize</a>, <a class="el" href="fileio_8h_source.html#l00157">VIRTUALFILE::m_predicted_size</a>, <a class="el" href="cache__entry_8cc_source.html#l00163">Cache_Entry::openio()</a>, <a class="el" href="ffmpegfs_8cc_source.html#l00081">params</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06610">FFmpeg_Transcoder::total_overhead()</a>, <a class="el" href="logging_8h_source.html#l00163">Logging::trace()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l00931">FFmpegfs_Format::video_codec()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06526">FFmpeg_Transcoder::video_size()</a>, <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>, and <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="blurayparser_8cc_source.html#l00432">create_bluray_virtualfile()</a>, <a class="el" href="cuesheetparser_8cc_source.html#l00119">create_cuesheet_virtualfile()</a>, and <a class="el" href="dvdparser_8cc_source.html#l00242">create_dvd_virtualfile()</a>.</p>
 
@@ -1594,11 +1596,71 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Returns 0 on success; or errno code on error. </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01455">1455</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l01539">1539</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="buffer_8h_source.html#l00047">CACHE_CLOSE_DELETE</a>, <a class="el" href="buffer_8h_source.html#l00045">CACHE_CLOSE_NOOPT</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07120">FFmpeg_Transcoder::have_seeked()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07083">FFmpeg_Transcoder::is_multiformat()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l08175">FFmpeg_Transcoder::last_seek_frame_no()</a>, <a class="el" href="transcode_8cc_source.html#l01392">log_transcoding_result()</a>, <a class="el" href="cache__entry_8h_source.html#l00273">Cache_Entry::m_active_mutex</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache__entry_8h_source.html#l00274">Cache_Entry::m_restart_mutex</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l01116">transcode()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06791">FFmpeg_Transcoder::virtname()</a>.</p>
+<p class="reference">References <a class="el" href="transcode_8cc_source.html#l00065">cache</a>, <a class="el" href="buffer_8h_source.html#l00047">CACHE_CLOSE_DELETE</a>, <a class="el" href="buffer_8h_source.html#l00045">CACHE_CLOSE_NOOPT</a>, <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07386">FFmpeg_Transcoder::have_seeked()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07349">FFmpeg_Transcoder::is_multiformat()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l08441">FFmpeg_Transcoder::last_seek_frame_no()</a>, <a class="el" href="transcode_8cc_source.html#l01476">log_transcoding_result()</a>, <a class="el" href="cache__entry_8h_source.html#l00273">Cache_Entry::m_active_mutex</a>, <a class="el" href="cache_8h_source.html#l00089">CACHE_INFO::m_averror</a>, <a class="el" href="cache__entry_8h_source.html#l00277">Cache_Entry::m_cache_info</a>, <a class="el" href="cache_8h_source.html#l00088">CACHE_INFO::m_errno</a>, <a class="el" href="cache_8h_source.html#l00087">CACHE_INFO::m_error</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, <a class="el" href="cache__entry_8h_source.html#l00274">Cache_Entry::m_restart_mutex</a>, <a class="el" href="cache__entry_8h_source.html#l00281">Cache_Entry::m_seek_to_no</a>, <a class="el" href="transcode_8cc_source.html#l00066">thread_exit</a>, <a class="el" href="transcode_8cc_source.html#l01200">transcode()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07066">FFmpeg_Transcoder::virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00504">start_transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00575">start_transcoder_thread()</a>.</p>
+
+</div>
+</div>
+<a id="ac09373fb8bb6a45ecd3eefffe2e11043" name="ac09373fb8bb6a45ecd3eefffe2e11043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac09373fb8bb6a45ecd3eefffe2e11043">&#9670;&#160;</a></span>wait_for_active_transcoder()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void wait_for_active_transcoder </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classCache__Entry.html">Cache_Entry</a> *&#160;</td>
+          <td class="paramname"><em>cache_entry</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>item_no</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>item_name</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Wait until an already active transcoder worker has left the cache entry. </p>
+<p>Stale physical HLS files are sometimes detected in a very small race window: the worker has just finished writing a seeked/incomplete HLS run, but still owns the cache entry while the client immediately requests an older segment. Starting a repair worker in that window is intentionally rejected by <a class="el" href="transcode_8cc.html#a9650f21d71dbb31076953c6e7502432d" title="Start the transcoder thread for an existing cache entry.">start_transcoder_thread()</a>, because a real worker is still active. If we then continue waiting on the missing segment, no later worker is started and the request can stall.</p>
+<p>For stale-cache repair we therefore wait until the active worker has really left the cache entry, and only then invalidate and start the repair run. Normal sequential reads do not use this path.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">cache_entry</td><td><a class="el" href="classCache.html" title="The Cache class.">Cache</a> entry whose worker should become idle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">item_no</td><td>Human-readable item number used in the log message. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">item_name</td><td>Human-readable item name used in the log message. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00331">331</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
+
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="cache__entry_8h_source.html#l00273">Cache_Entry::m_active_mutex</a>, <a class="el" href="cache__entry_8h_source.html#l00272">Cache_Entry::m_is_decoding</a>, and <a class="el" href="cache__entry_8cc_source.html#l00346">Cache_Entry::virtname()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00748">transcoder_read()</a>.</p>
 
 </div>
 </div>
@@ -1627,7 +1689,7 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00065">65</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01116">transcode()</a>, <a class="el" href="transcode_8cc_source.html#l01096">transcoder_cache_clear()</a>, <a class="el" href="transcode_8cc_source.html#l01084">transcoder_cache_maintenance()</a>, <a class="el" href="transcode_8cc_source.html#l00402">transcoder_cached_filesize()</a>, <a class="el" href="transcode_8cc_source.html#l01059">transcoder_delete()</a>, <a class="el" href="transcode_8cc_source.html#l00392">transcoder_free()</a>, <a class="el" href="transcode_8cc_source.html#l00370">transcoder_init()</a>, <a class="el" href="transcode_8cc_source.html#l00590">transcoder_new()</a>, <a class="el" href="transcode_8cc_source.html#l00429">transcoder_set_filesize()</a>, and <a class="el" href="transcode_8cc_source.html#l01455">transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01200">transcode()</a>, <a class="el" href="transcode_8cc_source.html#l01180">transcoder_cache_clear()</a>, <a class="el" href="transcode_8cc_source.html#l01168">transcoder_cache_maintenance()</a>, <a class="el" href="transcode_8cc_source.html#l00473">transcoder_cached_filesize()</a>, <a class="el" href="transcode_8cc_source.html#l01143">transcoder_delete()</a>, <a class="el" href="transcode_8cc_source.html#l00463">transcoder_free()</a>, <a class="el" href="transcode_8cc_source.html#l00441">transcoder_init()</a>, <a class="el" href="transcode_8cc_source.html#l00661">transcoder_new()</a>, <a class="el" href="transcode_8cc_source.html#l00500">transcoder_set_filesize()</a>, and <a class="el" href="transcode_8cc_source.html#l01539">transcoder_thread()</a>.</p>
 
 </div>
 </div>
@@ -1665,7 +1727,7 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00050">50</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01116">transcode()</a>, and <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01200">transcode()</a>, and <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>.</p>
 
 </div>
 </div>
@@ -1693,7 +1755,7 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00066">66</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01392">log_transcoding_result()</a>, <a class="el" href="transcode_8cc_source.html#l01116">transcode()</a>, <a class="el" href="transcode_8cc_source.html#l00087">transcode_until()</a>, <a class="el" href="transcode_8cc_source.html#l01079">transcoder_exit()</a>, <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>, and <a class="el" href="transcode_8cc_source.html#l01455">transcoder_thread()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l01476">log_transcoding_result()</a>, <a class="el" href="transcode_8cc_source.html#l01200">transcode()</a>, <a class="el" href="transcode_8cc_source.html#l00088">transcode_until()</a>, <a class="el" href="transcode_8cc_source.html#l01163">transcoder_exit()</a>, <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>, and <a class="el" href="transcode_8cc_source.html#l01539">transcoder_thread()</a>.</p>
 
 </div>
 </div>
@@ -1713,7 +1775,7 @@ Returns number of bytes read, may be less than len bytes. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="transcode_8cc_source.html#l00052">52</a> of file <a class="el" href="transcode_8cc_source.html">transcode.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00892">transcoder_read_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="transcode_8cc_source.html#l00976">transcoder_read_frame()</a>.</p>
 
 </div>
 </div>

@@ -1,9 +1,9 @@
 var searchData=
 [
   ['general_20license_0',['General License',['../ffmpegfs_COPYING.html',1,'']]],
-  ['general_20problems_20accessing_20a_20file_1',['General problems accessing a file',['../md_PROBLEMS.html#autotoc_md77',1,'']]],
+  ['general_20problems_20accessing_20a_20file_1',['General problems accessing a file',['../md_PROBLEMS.html#autotoc_md79',1,'']]],
   ['get_2',['get',['../classFFmpeg__AudioFifo.html#a326051f3bf36e3b1b767c04fcf05b7a4',1,'FFmpeg_AudioFifo::get()'],['../classFFmpeg__Dictionary.html#a11229578959f60f61d1a5756b8f0b488',1,'FFmpeg_Dictionary::get()'],['../classFFmpeg__Dictionary.html#a2f49ae114a87d3ceef35d929f91a2db3',1,'FFmpeg_Dictionary::get() const'],['../classFFmpeg__FormatContext.html#a920f04bdb85a64b84eee468c728c723b',1,'FFmpeg_FormatContext::get()'],['../classFFmpeg__FormatContext.html#a1f9a91bfc1a21ff74d01d1c356cb0665',1,'FFmpeg_FormatContext::get() const'],['../classFFmpeg__Frame.html#aa997a6dfe59298b97794195753c5dd92',1,'FFmpeg_Frame::get()'],['../classFFmpeg__Packet.html#adb9f1306006cfa4483f63bc844610e18',1,'FFmpeg_Packet::get()'],['../classFFmpeg__Packet.html#aac6f80c80cb110da5d335c153906f178',1,'FFmpeg_Packet::get() const'],['../classFFmpeg__SwrContext.html#ac32b8abbcd20938a1a20c188c4726e02',1,'FFmpeg_SwrContext::get()'],['../classFFmpeg__SwsContext.html#ad4ee217b4ab8a84e24ae7168fad2ae91',1,'FFmpeg_SwsContext::get()'],['../classFFmpeg__AudioFifo.html#aa71bb3e9ec9c42f9758d0d294ab26306',1,'FFmpeg_AudioFifo::get()']]],
-  ['get_20cut_20short_3',['Songs get cut short',['../md_PROBLEMS.html#autotoc_md82',1,'']]],
+  ['get_20cut_20short_3',['Songs get cut short',['../md_PROBLEMS.html#autotoc_md84',1,'']]],
   ['get_5falbum_5fid_4',['get_album_id',['../classVcdInfo.html#ae383ca23bbccbbb50c4a6af2038e7e0e',1,'VcdInfo']]],
   ['get_5faspect_5fratio_5',['get_aspect_ratio',['../classFFmpeg__Transcoder.html#a60e8d1769bf1ec0917d0cc55e9d50cc2',1,'FFmpeg_Transcoder']]],
   ['get_5faudio_5fcodec_5ftext_6',['get_audio_codec_text',['../ffmpegfs_8h.html#ae0db918e95384143927ff7c3dc46ecb1',1,'get_audio_codec_text(AVCodecID audio_codec):&#160;ffmpegfs.cc'],['../ffmpegfs_8cc.html#ae0db918e95384143927ff7c3dc46ecb1',1,'get_audio_codec_text(AVCodecID audio_codec):&#160;ffmpegfs.cc']]],
@@ -20,7 +20,7 @@ var searchData=
   ['get_5fcodec_5fname_17',['get_codec_name',['../ffmpeg__utils_8h.html#a82defc64a60013c4f7ccab01175e832a',1,'get_codec_name(AVCodecID codec_id, bool long_name=false):&#160;ffmpeg_utils.cc'],['../ffmpeg__utils_8cc.html#a150f84813e3cd47e77a52162838ed394',1,'get_codec_name(AVCodecID codec_id, bool long_name):&#160;ffmpeg_utils.cc']]],
   ['get_5fdesttype_18',['get_desttype',['../ffmpegfs_8cc.html#a8530a489a14bb732328c0b54e5b4852e',1,'ffmpegfs.cc']]],
   ['get_5fdirectory_19',['get_directory',['../namespaceVCDUTILS.html#a394354e787de56c0f518b901d89a4c13',1,'VCDUTILS']]],
-  ['get_5fdisk_5ffree_20',['get_disk_free',['../ffmpeg__utils_8h.html#a7ec1cf4d66baa6146d5a408adc6424d8',1,'get_disk_free(std::string &amp;path):&#160;ffmpeg_utils.cc'],['../ffmpeg__utils_8cc.html#a7ec1cf4d66baa6146d5a408adc6424d8',1,'get_disk_free(std::string &amp;path):&#160;ffmpeg_utils.cc']]],
+  ['get_5fdisk_5ffree_20',['get_disk_free',['../ffmpeg__utils_8h.html#a7e153b02b1758ae3a0797951d867f8af',1,'get_disk_free(const std::string &amp;path):&#160;ffmpeg_utils.cc'],['../ffmpeg__utils_8cc.html#a7e153b02b1758ae3a0797951d867f8af',1,'get_disk_free(const std::string &amp;path):&#160;ffmpeg_utils.cc']]],
   ['get_5fdisk_5fpath_21',['get_disk_path',['../classVcdEntries.html#a6f971f38a16b6860d3b49fc70acfc9e9',1,'VcdEntries']]],
   ['get_5fduration_22',['get_duration',['../classVcdChapter.html#af3c7d3a38de583c61bb36039c06424da',1,'VcdChapter::get_duration()'],['../classVcdEntries.html#ae4153efec4880b30dfd57eeb558d0d13',1,'VcdEntries::get_duration()']]],
   ['get_5fencoding_23',['get_encoding',['../ffmpeg__utils_8h.html#a19a5ae26c938c07e6216e292c0079406',1,'get_encoding(const char *str, std::string &amp;encoding):&#160;ffmpeg_utils.cc'],['../ffmpeg__utils_8cc.html#a19a5ae26c938c07e6216e292c0079406',1,'get_encoding(const char *str, std::string &amp;encoding):&#160;ffmpeg_utils.cc']]],
@@ -90,7 +90,7 @@ var searchData=
   ['get_5fvideo_5fsize_87',['get_video_size',['../classFFmpeg__Transcoder.html#af7c3726c0165e3061d1fc4ef66985e87',1,'FFmpeg_Transcoder']]],
   ['get_5fvideocodec_88',['get_videocodec',['../ffmpegfs_8cc.html#a71c67efd3d169895ff22b96780adb288',1,'ffmpegfs.cc']]],
   ['getfail_89',['GetFail',['../classLogging.html#a166c1f15637a47c858b80ac1ca3f8dd8',1,'Logging']]],
-  ['git_90',['Building from GIT',['../md_INSTALL.html#autotoc_md47',1,'']]],
+  ['git_90',['Building from GIT',['../md_INSTALL.html#autotoc_md46',1,'']]],
   ['goto_5fnext_5fsegment_91',['goto_next_segment',['../classFFmpeg__Transcoder.html#a794e22b656e5711f332b06b8ee5e2804',1,'FFmpeg_Transcoder']]],
   ['granularity_92',['GRANULARITY',['../transcode_8cc.html#a80b544d9fd59324f5124c9ae0d535941',1,'transcode.cc']]],
   ['guess_5fformat_5fidx_93',['guess_format_idx',['../fuseops_8cc.html#a0367b04cc427d1d2f7d151cfd27681ef',1,'fuseops.cc']]]

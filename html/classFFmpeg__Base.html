@@ -125,9 +125,9 @@ virtual&#160;</td><td class="memItemRight" valign="bottom"><b>~FFmpeg_Base</b> (
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
-<tr class="memitem:a7e41229fd1c6188abcb7e2e52aab95b9" id="r_a7e41229fd1c6188abcb7e2e52aab95b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFmpeg__Base.html#a7e41229fd1c6188abcb7e2e52aab95b9">video_stream_setup</a> (AVCodecContext *output_codec_ctx, AVStream *output_stream, AVCodecContext *input_codec_ctx, AVRational framerate, AVPixelFormat enc_hw_pix_fmt) const</td></tr>
-<tr class="memdesc:a7e41229fd1c6188abcb7e2e52aab95b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set up a video stream.  <br /></td></tr>
-<tr class="separator:a7e41229fd1c6188abcb7e2e52aab95b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1fb46bde51ce06ca3cca5feba93a498" id="r_ab1fb46bde51ce06ca3cca5feba93a498"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFmpeg__Base.html#ab1fb46bde51ce06ca3cca5feba93a498">video_stream_setup</a> (AVCodecContext *output_codec_ctx, AVStream *output_stream, const AVCodecContext *input_codec_ctx, AVRational framerate, AVPixelFormat enc_hw_pix_fmt) const</td></tr>
+<tr class="memdesc:ab1fb46bde51ce06ca3cca5feba93a498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set up a video stream.  <br /></td></tr>
+<tr class="separator:ab1fb46bde51ce06ca3cca5feba93a498"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aab32c680136647aa6f3a5ef8d5798f66" id="r_aab32c680136647aa6f3a5ef8d5798f66"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classFFmpeg__Base.html#aab32c680136647aa6f3a5ef8d5798f66">dict_set_with_check</a> (AVDictionary **pm, const char *key, const char *value, int flags, const char *<a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename</a>=nullptr, bool nodelete=false) const</td></tr>
 <tr class="memdesc:aab32c680136647aa6f3a5ef8d5798f66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Call av_dict_set and check the result code. It displays an error message if appropriate.  <br /></td></tr>
 <tr class="separator:aab32c680136647aa6f3a5ef8d5798f66"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -285,9 +285,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00249">249</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01187">ffmpeg_rescale_q_rnd()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01525">format_bitrate()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01571">format_duration()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01549">format_samplerate()</a>, <a class="el" href="ffmpeg__base_8cc_source.html#l00337">get_channels()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01374">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01186">ffmpeg_rescale_q_rnd()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01511">format_bitrate()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01557">format_duration()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01535">format_samplerate()</a>, <a class="el" href="ffmpeg__base_8cc_source.html#l00337">get_channels()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01360">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00671">FFmpeg_Transcoder::open_bestmatch_audio()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01284">FFmpeg_Transcoder::open_output()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01466">FFmpeg_Transcoder::initialise_output_audio()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00671">FFmpeg_Transcoder::open_bestmatch_audio()</a>.</p>
 
 </div>
 </div>
@@ -395,9 +395,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00178">178</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01136">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01135">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02528">FFmpeg_Transcoder::add_subtitle_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05221">FFmpeg_Transcoder::copy_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01116">FFmpeg_Transcoder::open_output_frame_set()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03240">FFmpeg_Transcoder::prepare_format()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05279">FFmpeg_Transcoder::process_metadata()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03211">FFmpeg_Transcoder::update_format()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02685">FFmpeg_Transcoder::add_subtitle_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05457">FFmpeg_Transcoder::copy_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01116">FFmpeg_Transcoder::open_output_frame_set()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03461">FFmpeg_Transcoder::prepare_format()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05515">FFmpeg_Transcoder::process_metadata()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03432">FFmpeg_Transcoder::update_format()</a>.</p>
 
 </div>
 </div>
@@ -475,7 +475,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00195">195</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01136">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01135">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
 
 </div>
 </div>
@@ -557,7 +557,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00330">330</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05366">FFmpeg_Transcoder::do_seek_frame()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04677">FFmpeg_Transcoder::encode_image_frame()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05600">FFmpeg_Transcoder::do_seek_frame()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04909">FFmpeg_Transcoder::encode_image_frame()</a>.</p>
 
 </div>
 </div>
@@ -596,7 +596,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00304">304</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03080">FFmpeg_Transcoder::init_resampler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03301">FFmpeg_Transcoder::init_resampler()</a>.</p>
 
 </div>
 </div>
@@ -672,7 +672,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00337">337</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>, <a class="el" href="ffmpeg__base_8cc_source.html#l00249">audio_info()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06412">FFmpeg_Transcoder::calculate_predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04284">FFmpeg_Transcoder::convert_samples()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03199">FFmpeg_Transcoder::init_audio_fifo()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04252">FFmpeg_Transcoder::init_converted_samples()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__base_8cc_source.html#l00249">audio_info()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06687">FFmpeg_Transcoder::calculate_predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04517">FFmpeg_Transcoder::convert_samples()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03420">FFmpeg_Transcoder::init_audio_fifo()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04485">FFmpeg_Transcoder::init_converted_samples()</a>.</p>
 
 </div>
 </div>
@@ -711,7 +711,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00292">292</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07131">FFmpeg_Transcoder::get_format()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01719">FFmpeg_Transcoder::init_rescaler()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01116">FFmpeg_Transcoder::open_output_frame_set()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07397">FFmpeg_Transcoder::get_format()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01789">FFmpeg_Transcoder::init_rescaler()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01116">FFmpeg_Transcoder::open_output_frame_set()</a>.</p>
 
 </div>
 </div>
@@ -750,7 +750,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00298">298</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03080">FFmpeg_Transcoder::init_resampler()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l03301">FFmpeg_Transcoder::init_resampler()</a>.</p>
 
 </div>
 </div>
@@ -886,7 +886,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="reference">References <a class="el" href="ffmpeg__utils_8h_source.html#l00042">FFMPEFS_VERSION</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02528">FFmpeg_Transcoder::add_subtitle_stream()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02685">FFmpeg_Transcoder::add_subtitle_stream()</a>.</p>
 
 </div>
 </div>
@@ -957,9 +957,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00212">212</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01136">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00239">Logging::error()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01135">ffmpeg_geterror()</a>, and <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01677">FFmpeg_Transcoder::update_codec()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01747">FFmpeg_Transcoder::update_codec()</a>.</p>
 
 </div>
 </div>
@@ -1009,7 +1009,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00319">319</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04677">FFmpeg_Transcoder::encode_image_frame()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05387">FFmpeg_Transcoder::skip_decoded_frames()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04909">FFmpeg_Transcoder::encode_image_frame()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05621">FFmpeg_Transcoder::skip_decoded_frames()</a>.</p>
 
 </div>
 </div>
@@ -1152,8 +1152,6 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00346">346</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>.</p>
-
 </div>
 </div>
 <a id="a79cf025784a2cae4299177fa49244ef0" name="a79cf025784a2cae4299177fa49244ef0"></a>
@@ -1208,9 +1206,9 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00276">276</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01374">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01360">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01284">FFmpeg_Transcoder::open_output()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00710">FFmpeg_Transcoder::open_subtitles()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01488">FFmpeg_Transcoder::log_output_video_and_subtitle_info()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00710">FFmpeg_Transcoder::open_subtitles()</a>.</p>
 
 </div>
 </div>
@@ -1266,14 +1264,14 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00224">224</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
-<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01187">ffmpeg_rescale_q_rnd()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01525">format_bitrate()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01571">format_duration()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01374">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
+<p class="reference">References <a class="el" href="logging_8h_source.html#l00182">Logging::debug()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01186">ffmpeg_rescale_q_rnd()</a>, <a class="el" href="classFFmpeg__Base.html#afd4bb8403bd6fd131801dbef53be06ba">filename()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01511">format_bitrate()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01557">format_duration()</a>, <a class="el" href="ffmpeg__utils_8cc_source.html#l01360">get_codec_name()</a>, and <a class="el" href="classFFmpeg__Base.html#a5ac55e8b9e0f9b93a99ad7044d1ad070">virtname()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01284">FFmpeg_Transcoder::open_output()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01488">FFmpeg_Transcoder::log_output_video_and_subtitle_info()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>.</p>
 
 </div>
 </div>
-<a id="a7e41229fd1c6188abcb7e2e52aab95b9" name="a7e41229fd1c6188abcb7e2e52aab95b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e41229fd1c6188abcb7e2e52aab95b9">&#9670;&#160;</a></span>video_stream_setup()</h2>
+<a id="ab1fb46bde51ce06ca3cca5feba93a498" name="ab1fb46bde51ce06ca3cca5feba93a498"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1fb46bde51ce06ca3cca5feba93a498">&#9670;&#160;</a></span>video_stream_setup()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1296,7 +1294,7 @@ Protected Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">AVCodecContext *&#160;</td>
+          <td class="paramtype">const AVCodecContext *&#160;</td>
           <td class="paramname"><em>input_codec_ctx</em>, </td>
         </tr>
         <tr>
@@ -1339,8 +1337,6 @@ Protected Attributes</h2></td></tr>
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8cc_source.html#l00059">59</a> of file <a class="el" href="ffmpeg__base_8cc_source.html">ffmpeg_base.cc</a>.</p>
 
 <p class="reference">References <a class="el" href="logging_8h_source.html#l00220">Logging::warning()</a>.</p>
-
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>.</p>
 
 </div>
 </div>
@@ -1401,7 +1397,7 @@ Protected Attributes</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="ffmpeg__base_8h_source.html#l00273">273</a> of file <a class="el" href="ffmpeg__base_8h_source.html">ffmpeg_base.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01756">FFmpeg_Transcoder::add_stream()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05221">FFmpeg_Transcoder::copy_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04083">FFmpeg_Transcoder::decode_frame()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06786">FFmpeg_Transcoder::destname()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06484">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06504">FFmpeg_Transcoder::encode_finish()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06781">FFmpeg_Transcoder::filename()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00671">FFmpeg_Transcoder::open_bestmatch_audio()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01284">FFmpeg_Transcoder::open_output()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00861">FFmpeg_Transcoder::open_output_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06489">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05279">FFmpeg_Transcoder::process_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06673">FFmpeg_Transcoder::purge()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04431">FFmpeg_Transcoder::read_decode_convert_and_store()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06499">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05387">FFmpeg_Transcoder::skip_decoded_frames()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05848">FFmpeg_Transcoder::start_new_segment()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06494">FFmpeg_Transcoder::video_frame_count()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06791">FFmpeg_Transcoder::virtname()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05457">FFmpeg_Transcoder::copy_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04316">FFmpeg_Transcoder::decode_frame()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07061">FFmpeg_Transcoder::destname()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06759">FFmpeg_Transcoder::duration()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06779">FFmpeg_Transcoder::encode_finish()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07056">FFmpeg_Transcoder::filename()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l01338">FFmpeg_Transcoder::initialise_hls_output_segment()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00671">FFmpeg_Transcoder::open_bestmatch_audio()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00583">FFmpeg_Transcoder::open_bestmatch_video()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00292">FFmpeg_Transcoder::open_input_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l00861">FFmpeg_Transcoder::open_output_file()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06764">FFmpeg_Transcoder::predicted_filesize()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05515">FFmpeg_Transcoder::process_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06948">FFmpeg_Transcoder::purge()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l04663">FFmpeg_Transcoder::read_decode_convert_and_store()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06774">FFmpeg_Transcoder::segment_count()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l02562">FFmpeg_Transcoder::set_output_format_duration_metadata()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l05621">FFmpeg_Transcoder::skip_decoded_frames()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06152">FFmpeg_Transcoder::start_new_segment()</a>, <a class="el" href="ffmpeg__transcoder_8cc_source.html#l06769">FFmpeg_Transcoder::video_frame_count()</a>, and <a class="el" href="ffmpeg__transcoder_8cc_source.html#l07066">FFmpeg_Transcoder::virtname()</a>.</p>
 
 </div>
 </div>

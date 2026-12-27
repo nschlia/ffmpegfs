@@ -128,7 +128,7 @@ $(document).ready(function() { init_codefold(0); });
 <div class="foldopen" id="foldopen00053" data-start="{" data-end="}">
 <div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classDiskIO.html#a96f349ffe26a826b642c119cca6de3dc">   53</a></span><span class="keywordtype">size_t</span> <a class="code hl_function" href="classDiskIO.html#a96f349ffe26a826b642c119cca6de3dc">DiskIO::bufsize</a>()<span class="keyword"> const</span></div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span><span class="keyword"></span>{</div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> (100 <span class="comment">/* KB */</span> * 1024);</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordflow">return</span> <span class="keywordtype">size_t</span>{100} * 1024;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>}</div>
 </div>
 <div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span> </div>

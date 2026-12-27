@@ -59,6 +59,8 @@ extern "C" {
 #include <sqlite3.h>
 #include <unistd.h>
 #include <fnmatch.h>
+#include <cstdlib>
+#include <cstring>
 #include <iostream>
 
 #ifdef USE_LIBBLURAY
@@ -253,8 +255,7 @@ enum    // enum class or typedef here is not compatible with Fuse API
     KEY_HELP,
     KEY_VERSION,
     KEY_FFMPEG_CAPS,
-    KEY_KEEP_OPT,
-    // Intelligent parameters
+    KEY_DEBUG,
     KEY_DESTTYPE,
     KEY_AUDIOCODEC,
     KEY_VIDEOCODEC,
@@ -263,6 +264,12 @@ enum    // enum class or typedef here is not compatible with Fuse API
     KEY_AUDIO_CHANNELS,
     KEY_AUDIO_SAMPLE_FMT,
     KEY_VIDEO_BITRATE,
+    KEY_VIDEO_HEIGHT,
+    KEY_VIDEO_WIDTH,
+    KEY_DEINTERLACE,
+    KEY_NO_SUBTITLES,
+    KEY_NOALBUMARTS,
+    KEY_ENABLESCRIPT,
     KEY_SEGMENT_DURATION,
     KEY_MIN_SEEK_TIME_DIFF,
     KEY_SCRIPTFILE,
@@ -275,12 +282,22 @@ enum    // enum class or typedef here is not compatible with Fuse API
     KEY_MAX_CACHE_SIZE,
     KEY_MIN_DISKSPACE_SIZE,
     KEY_CACHEPATH,
+    KEY_DISABLE_CACHE,
     KEY_CACHE_MAINTENANCE,
+    KEY_PRUNE_CACHE,
+    KEY_CLEAR_CACHE,
+    KEY_MAX_THREADS,
+    KEY_DECODING_ERRORS,
+    KEY_MIN_DVD_CHAPTER_DURATION,
+    KEY_OLDNAMESCHEME,
+    KEY_WIN_SMB_FIX,
     KEY_AUTOCOPY,
     KEY_RECODESAME,
     KEY_PROFILE,
     KEY_LEVEL,
     KEY_LOG_MAXLEVEL,
+    KEY_LOG_STDERR,
+    KEY_LOG_SYSLOG,
     KEY_LOGFILE,
     KEY_HWACCEL_ENCODER_API,
     KEY_HWACCEL_ENCODER_DEVICE,
@@ -292,12 +309,7 @@ enum    // enum class or typedef here is not compatible with Fuse API
 };
 
 /**
-  * Map FFmpegfs options to FUSE parameters
-  */
-#define FFMPEGFS_OPT(templ, param, value) { templ, offsetof(FFMPEGFS_PARAMS, param), value }
-
-/**
- * FUSE option descriptions
+ * Use keys for all options. FFMPEGFS_PARAMS need not be a standard-layout type.
  *
  * Need to ignore annoying warnings caused by fuse.h
  */
@@ -334,12 +346,12 @@ static struct fuse_opt ffmpegfs_opts[] =    // NOLINT(modernize-avoid-c-arrays)
     // Video
     FUSE_OPT_KEY("--videobitrate=%s",               KEY_VIDEO_BITRATE),
     FUSE_OPT_KEY("videobitrate=%s",                 KEY_VIDEO_BITRATE),
-    FFMPEGFS_OPT("--videoheight=%u",                m_videoheight, 0),
-    FFMPEGFS_OPT("videoheight=%u",                  m_videoheight, 0),
-    FFMPEGFS_OPT("--videowidth=%u",                 m_videowidth, 0),
-    FFMPEGFS_OPT("videowidth=%u",                   m_videowidth, 0),
-    FFMPEGFS_OPT("--deinterlace",                   m_deinterlace, 1),
-    FFMPEGFS_OPT("deinterlace",                     m_deinterlace, 1),
+    FUSE_OPT_KEY("--videoheight=",                  KEY_VIDEO_HEIGHT),
+    FUSE_OPT_KEY("videoheight=",                    KEY_VIDEO_HEIGHT),
+    FUSE_OPT_KEY("--videowidth=",                   KEY_VIDEO_WIDTH),
+    FUSE_OPT_KEY("videowidth=",                     KEY_VIDEO_WIDTH),
+    FUSE_OPT_KEY("--deinterlace",                   KEY_DEINTERLACE),
+    FUSE_OPT_KEY("deinterlace",                     KEY_DEINTERLACE),
     // HLS
     FUSE_OPT_KEY("--segment_duration=%s",           KEY_SEGMENT_DURATION),
     FUSE_OPT_KEY("segment_duration=%s",             KEY_SEGMENT_DURATION),
@@ -357,14 +369,14 @@ static struct fuse_opt ffmpegfs_opts[] =    // NOLINT(modernize-avoid-c-arrays)
     FUSE_OPT_KEY("--hwaccel_dec_blocked=%s",        KEY_HWACCEL_DECODER_BLOCKED),
     FUSE_OPT_KEY("hwaccel_dec_blocked=%s",          KEY_HWACCEL_DECODER_BLOCKED),
     // Subtitles
-    FFMPEGFS_OPT("--no_subtitles",                  m_no_subtitles, 1),
-    FFMPEGFS_OPT("no_subtitles",                    m_no_subtitles, 1),
+    FUSE_OPT_KEY("--no_subtitles",                  KEY_NO_SUBTITLES),
+    FUSE_OPT_KEY("no_subtitles",                    KEY_NO_SUBTITLES),
     // Album arts
-    FFMPEGFS_OPT("--noalbumarts",                   m_noalbumarts, 1),
-    FFMPEGFS_OPT("noalbumarts",                     m_noalbumarts, 1),
+    FUSE_OPT_KEY("--noalbumarts",                   KEY_NOALBUMARTS),
+    FUSE_OPT_KEY("noalbumarts",                     KEY_NOALBUMARTS),
     // Virtual script
-    FFMPEGFS_OPT("--enablescript",                  m_enablescript, 1),
-    FFMPEGFS_OPT("enablescript",                    m_enablescript, 1),
+    FUSE_OPT_KEY("--enablescript",                  KEY_ENABLESCRIPT),
+    FUSE_OPT_KEY("enablescript",                    KEY_ENABLESCRIPT),
     FUSE_OPT_KEY("--scriptfile=%s",                 KEY_SCRIPTFILE),
     FUSE_OPT_KEY("scriptfile=%s",                   KEY_SCRIPTFILE),
     FUSE_OPT_KEY("--scriptsource=%s",               KEY_SCRIPTSOURCE),
@@ -387,39 +399,39 @@ static struct fuse_opt ffmpegfs_opts[] =    // NOLINT(modernize-avoid-c-arrays)
     FUSE_OPT_KEY("min_diskspace=%s",                KEY_MIN_DISKSPACE_SIZE),
     FUSE_OPT_KEY("--cachepath=%s",                  KEY_CACHEPATH),
     FUSE_OPT_KEY("cachepath=%s",                    KEY_CACHEPATH),
-    FFMPEGFS_OPT("--disable_cache",                 m_disable_cache, 1),
-    FFMPEGFS_OPT("disable_cache",                   m_disable_cache, 1),
+    FUSE_OPT_KEY("--disable_cache",                 KEY_DISABLE_CACHE),
+    FUSE_OPT_KEY("disable_cache",                   KEY_DISABLE_CACHE),
     FUSE_OPT_KEY("--cache_maintenance=%s",          KEY_CACHE_MAINTENANCE),
     FUSE_OPT_KEY("cache_maintenance=%s",            KEY_CACHE_MAINTENANCE),
-    FFMPEGFS_OPT("--prune_cache",                   m_prune_cache, 1),
-    FFMPEGFS_OPT("--clear_cache",                   m_clear_cache, 1),
-    FFMPEGFS_OPT("clear_cache",                     m_clear_cache, 1),
+    FUSE_OPT_KEY("--prune_cache",                   KEY_PRUNE_CACHE),
+    FUSE_OPT_KEY("--clear_cache",                   KEY_CLEAR_CACHE),
+    FUSE_OPT_KEY("clear_cache",                     KEY_CLEAR_CACHE),
 
     // Other
-    FFMPEGFS_OPT("--max_threads=%u",                m_max_threads, 0),
-    FFMPEGFS_OPT("max_threads=%u",                  m_max_threads, 0),
-    FFMPEGFS_OPT("--decoding_errors=%u",            m_decoding_errors, 0),
-    FFMPEGFS_OPT("decoding_errors=%u",              m_decoding_errors, 0),
-    FFMPEGFS_OPT("--min_dvd_chapter_duration=%u",   m_min_dvd_chapter_duration, 0),
-    FFMPEGFS_OPT("min_dvd_chapter_duration=%u",     m_min_dvd_chapter_duration, 0),
-    FFMPEGFS_OPT("--oldnamescheme=%u",              m_oldnamescheme, 0),
-    FFMPEGFS_OPT("oldnamescheme=%u",                m_oldnamescheme, 0),
+    FUSE_OPT_KEY("--max_threads=",                  KEY_MAX_THREADS),
+    FUSE_OPT_KEY("max_threads=",                    KEY_MAX_THREADS),
+    FUSE_OPT_KEY("--decoding_errors=",              KEY_DECODING_ERRORS),
+    FUSE_OPT_KEY("decoding_errors=",                KEY_DECODING_ERRORS),
+    FUSE_OPT_KEY("--min_dvd_chapter_duration=",     KEY_MIN_DVD_CHAPTER_DURATION),
+    FUSE_OPT_KEY("min_dvd_chapter_duration=",       KEY_MIN_DVD_CHAPTER_DURATION),
+    FUSE_OPT_KEY("--oldnamescheme=",                KEY_OLDNAMESCHEME),
+    FUSE_OPT_KEY("oldnamescheme=",                  KEY_OLDNAMESCHEME),
     FUSE_OPT_KEY("--include_extensions=%s",         KEY_INCLUDE_EXTENSIONS),
     FUSE_OPT_KEY("include_extensions=%s",           KEY_INCLUDE_EXTENSIONS),
     FUSE_OPT_KEY("--hide_extensions=%u",            KEY_HIDE_EXTENSIONS),
     FUSE_OPT_KEY("hide_extensions=%u",              KEY_HIDE_EXTENSIONS),
     // Experimental
-    FFMPEGFS_OPT("--win_smb_fix=%u",                m_win_smb_fix, 1),
-    FFMPEGFS_OPT("win_smb_fix=%u",                  m_win_smb_fix, 1),
+    FUSE_OPT_KEY("--win_smb_fix=",                  KEY_WIN_SMB_FIX),
+    FUSE_OPT_KEY("win_smb_fix=",                    KEY_WIN_SMB_FIX),
     // FFmpegfs options
-    FFMPEGFS_OPT("-d",                              m_debug, 1),
-    FFMPEGFS_OPT("debug",                           m_debug, 1),
+    FUSE_OPT_KEY("-d",                              KEY_DEBUG),
+    FUSE_OPT_KEY("debug",                           KEY_DEBUG),
     FUSE_OPT_KEY("--log_maxlevel=%s",               KEY_LOG_MAXLEVEL),
     FUSE_OPT_KEY("log_maxlevel=%s",                 KEY_LOG_MAXLEVEL),
-    FFMPEGFS_OPT("--log_stderr",                    m_log_stderr, 1),
-    FFMPEGFS_OPT("log_stderr",                      m_log_stderr, 1),
-    FFMPEGFS_OPT("--log_syslog",                    m_log_syslog, 1),
-    FFMPEGFS_OPT("log_syslog",                      m_log_syslog, 1),
+    FUSE_OPT_KEY("--log_stderr",                    KEY_LOG_STDERR),
+    FUSE_OPT_KEY("log_stderr",                      KEY_LOG_STDERR),
+    FUSE_OPT_KEY("--log_syslog",                    KEY_LOG_SYSLOG),
+    FUSE_OPT_KEY("log_syslog",                      KEY_LOG_SYSLOG),
     FUSE_OPT_KEY("--logfile=%s",                    KEY_LOGFILE),
     FUSE_OPT_KEY("logfile=%s",                      KEY_LOGFILE),
 
@@ -429,8 +441,6 @@ static struct fuse_opt ffmpegfs_opts[] =    // NOLINT(modernize-avoid-c-arrays)
     FUSE_OPT_KEY("--version",                       KEY_VERSION),
     FUSE_OPT_KEY("-c",                              KEY_FFMPEG_CAPS),
     FUSE_OPT_KEY("--capabilities",                  KEY_FFMPEG_CAPS),
-    FUSE_OPT_KEY("-d",                              KEY_KEEP_OPT),
-    FUSE_OPT_KEY("debug",                           KEY_KEEP_OPT),
     FUSE_OPT_END
 };
 #pragma GCC diagnostic pop
@@ -1758,6 +1768,34 @@ static int get_value(const std::string & arg, double *value)
 }
 
 /**
+ * @brief Parse a decimal option using the previous FUSE %u conversion rules.
+ * @tparam T - Integer type of the destination field.
+ * @param[in] arg - Complete option in name=value form.
+ * @param[out] value - Destination field, changed only on success.
+ * @return 0 on success, -1 on invalid input.
+ */
+template <typename T>
+static int get_uint_option(const char *arg, T *value)
+{
+    const char *separator = std::strchr(arg, '=');
+    if (separator != nullptr)
+    {
+        const char *number = separator + 1;
+        char *end = nullptr;
+        const unsigned long parsed = std::strtoul(number, &end, 10);
+        if (end != number)
+        {
+            // Like %u, accept a numeric prefix and convert it to unsigned int first.
+            *value = static_cast<T>(static_cast<unsigned int>(parsed));
+            return 0;
+        }
+    }
+
+    std::fprintf(stderr, "INVALID PARAMETER (%s): Expected an integer\n", arg);
+    return -1;
+}
+
+/**
  * @brief FUSE option parsing function.
  * @param[in] data - is the user data passed to the fuse_opt_parse() function
  * @param[in] arg - is the whole argument or option
@@ -1862,6 +1900,11 @@ static int ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg
 
         exit(0);
     }
+    case KEY_DEBUG:
+    {
+        params.m_debug = 1;
+        return 1; // Also pass -d or -o debug to FUSE.
+    }
     case KEY_DESTTYPE:
     {
         return get_desttype(arg, ffmpeg_format);
@@ -1906,6 +1949,21 @@ static int ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg
     {
         return get_sampleformat(arg, &params.m_sample_fmt);
     }
+    case KEY_NO_SUBTITLES:
+    {
+        params.m_no_subtitles = 1;
+        return 0;
+    }
+    case KEY_NOALBUMARTS:
+    {
+        params.m_noalbumarts = 1;
+        return 0;
+    }
+    case KEY_ENABLESCRIPT:
+    {
+        params.m_enablescript = 1;
+        return 0;
+    }
     case KEY_SCRIPTFILE:
     {
         return get_value(arg, &params.m_scriptfile);
@@ -1917,6 +1975,19 @@ static int ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg
     case KEY_VIDEO_BITRATE:
     {
         return get_bitrate(arg, &params.m_videobitrate);
+    }
+    case KEY_VIDEO_HEIGHT:
+    {
+        return get_uint_option(arg, &params.m_videoheight);
+    }
+    case KEY_VIDEO_WIDTH:
+    {
+        return get_uint_option(arg, &params.m_videowidth);
+    }
+    case KEY_DEINTERLACE:
+    {
+        params.m_deinterlace = 1;
+        return 0;
     }
     case KEY_SEGMENT_DURATION:
     {
@@ -1978,13 +2049,58 @@ static int ffmpegfs_opt_proc(__attribute__((unused)) void* data, const char* arg
     {
         return get_value(arg, &params.m_cachepath);
     }
+    case KEY_DISABLE_CACHE:
+    {
+        params.m_disable_cache = 1;
+        return 0;
+    }
     case KEY_CACHE_MAINTENANCE:
     {
         return get_time(arg, &params.m_cache_maintenance);
     }
+    case KEY_PRUNE_CACHE:
+    {
+        params.m_prune_cache = 1;
+        return 0;
+    }
+    case KEY_CLEAR_CACHE:
+    {
+        params.m_clear_cache = 1;
+        return 0;
+    }
+    case KEY_MAX_THREADS:
+    {
+        return get_uint_option(arg, &params.m_max_threads);
+    }
+    case KEY_DECODING_ERRORS:
+    {
+        return get_uint_option(arg, &params.m_decoding_errors);
+    }
+    case KEY_MIN_DVD_CHAPTER_DURATION:
+    {
+        return get_uint_option(arg, &params.m_min_dvd_chapter_duration);
+    }
+    case KEY_OLDNAMESCHEME:
+    {
+        return get_uint_option(arg, &params.m_oldnamescheme);
+    }
+    case KEY_WIN_SMB_FIX:
+    {
+        return get_uint_option(arg, &params.m_win_smb_fix);
+    }
     case KEY_LOG_MAXLEVEL:
     {
         return get_value(arg, &params.m_log_maxlevel);
+    }
+    case KEY_LOG_STDERR:
+    {
+        params.m_log_stderr = 1;
+        return 0;
+    }
+    case KEY_LOG_SYSLOG:
+    {
+        params.m_log_syslog = 1;
+        return 0;
     }
     case KEY_LOGFILE:
     {
@@ -2396,7 +2512,7 @@ int main(int argc, char *argv[])
     // Build list of supported device types
     build_device_type_list();
 
-    if (fuse_opt_parse(&args, &params, ffmpegfs_opts, ffmpegfs_opt_proc))
+    if (fuse_opt_parse(&args, nullptr, ffmpegfs_opts, ffmpegfs_opt_proc))
     {
         std::fprintf(stderr, "\nError parsing command line options.\n\n");
         //usage(argv[0]);

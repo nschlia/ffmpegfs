@@ -166,7 +166,7 @@ extern struct FFMPEGFS_PARAMS
      * @param[in] other - Reference to source FFmpeg_Frame object.
      */
     FFMPEGFS_PARAMS(const FFMPEGFS_PARAMS & other);
-    ~FFMPEGFS_PARAMS(); // Do not make virtual, breaks fuse API compatibility!
+    ~FFMPEGFS_PARAMS();
 
     /**
      * @brief Check for smart transcode mode
@@ -252,8 +252,8 @@ extern struct FFMPEGFS_PARAMS
     int                     m_decoding_errors;              /**< @brief Break transcoding on decoding error */
     int                     m_min_dvd_chapter_duration;     /**< @brief Min. DVD chapter duration. Shorter chapters will be ignored. */
     int                     m_oldnamescheme;                /**< @brief Use old output name scheme, can create duplicate filenames */
-    std::unique_ptr<MATCHVEC>   m_include_extensions;           /**< @brief Set of extensions to include. If empty, include all. Must be a pointer as the fuse API cannot handle advanced c++ objects. */
-    std::unique_ptr<MATCHVEC>   m_hide_extensions;              /**< @brief Set of extensions to block/hide. Must be a pointer as the fuse API cannot handle advanced c++ objects. */
+    std::unique_ptr<MATCHVEC>   m_include_extensions;           /**< @brief Set of extensions to include. If empty, include all. */
+    std::unique_ptr<MATCHVEC>   m_hide_extensions;              /**< @brief Set of extensions to block/hide. */
     // Experimental options
     int                     m_win_smb_fix;                  /**< @brief Experimental Windows fix for access to EOF at file open */
 } params;                                                   /**< @brief Command line parameters */
